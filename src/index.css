@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-twiggy-orange: #f96c06;
+  --color-twiggy-orange-hover: #e25d00;
+  --color-twiggy-amber: #ff9b42;
+  --color-twiggy-cream: #fff4e8;
+  --color-twiggy-peach: #ffebd6;
+  --color-twiggy-cocoa: #2c1810;
+
+  --color-nocturne-bg: #0f1117;
+  --color-nocturne-surface: #161922;
+  --color-nocturne-elevated: #1e222f;
+  --color-nocturne-border: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars for dark dashboard panels */
+.nocturne-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.nocturne-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nocturne-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.nocturne-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 108, 6, 0.45);
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-route-dash {
+  animation: routeDash 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-route-dash {
+    animation: none;
+  }
+}
