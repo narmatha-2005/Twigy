@@ -2,6 +2,7 @@ import { GoogleGenAI } from '@google/genai';
 import crypto from 'crypto';
 import { executeMcpTool, HIGH_VALUE_THRESHOLD_INR, MCP_TOOL_DEFINITIONS } from './mcpTools';
 import { getCart, getGenieSession, getOrderPreview, saveGenieSession, updateUserProfile } from './store';
+import { fetchCityWeather, getIstTimeContext } from './weatherSuggestions';
 import {
   GenieChatMessage,
   LANGUAGE_LABELS,
@@ -32,13 +33,21 @@ function buildLanguageInstruction(lang: PreferredLanguage): string {
   if (lang === 'auto') {
     return [
       'Language mode: AUTO-DETECT.',
-      '- Detect the user language automatically, including English, Tamil (தமிழ்), Tanglish (Tamil written in Latin script like "enakku spicy biryani venum"), Hindi (हिन्दी), Hinglish, Telugu, Kannada, Malayalam, Marathi, Bengali, and mixed-language messages.',
-      '- ALWAYS reply naturally in the same language/script the user used (or match their Tanglish/Hinglish mix seamlessly).',
+      '- Detect the user language automatically, including English, Hinglish (Hindi written in Latin script like "aaj kuch spicy khana hai 300 ke andar"), Tamil (தமிழ்), Tanglish (Tamil written in Latin script like "enakku spicy biryani venum"), Hindi (हिन्दी), Telugu, Kannada, Malayalam, Marathi, Bengali, and mixed-language messages.',
+      '- ALWAYS reply naturally in the same language/script the user used (or match their Hinglish/Tanglish mix seamlessly).',
+    ].join('\n');
+  }
+  if (lang === 'hinglish') {
+    return [
+      'Language mode: Respond STRICTLY in natural Hinglish (conversational Hindi written in English alphabet).',
+      '- Example tone: "Aapke liye ye safe aur tasty options best rahenge!", "Order confirm karne ke liye YES likhiye."',
+      '- Understand English, Hindi, Hinglish, and mixed Indian language inputs naturally.',
+      '- Always keep exact restaurant IDs (e.g., R001), dish IDs (e.g., D0001), preview IDs (PRV-...), order IDs (TWG-...), ₹ prices, and the literal confirmation word "YES" intact.',
     ].join('\n');
   }
   return [
     `Language mode: Respond STRICTLY in ${LANGUAGE_LABELS[lang]}.`,
-    '- Still understand mixed-language inputs (English, Tamil, Tanglish, Hindi, or any Indian language).',
+    '- Still understand mixed-language inputs (English, Hinglish, Tamil, Tanglish, Hindi, or any Indian language).',
     lang === 'tanglish'
       ? '- Use natural conversational Tanglish (Tamil words in English alphabet, e.g., "Ungalukku indha safe dish recommend panren").'
       : `- Write clearly and naturally in ${LANGUAGE_LABELS[lang]}.`,
@@ -46,14 +55,14 @@ function buildLanguageInstruction(lang: PreferredLanguage): string {
   ].join('\n');
 }
 
-function buildSystemInstruction(user: UserProfile, language: PreferredLanguage): string {
+function buildSystemInstruction(user: UserProfile, language: PreferredLanguage, contextHint?: string): string {
   const cart = getCart(user.id);
   const cartSummary = cart.items.length
     ? cart.items.map((i) => `${i.quantity}x ${i.name} (id:${i.menuItemId}) — ₹${i.priceInr * i.quantity}`).join(', ')
     : 'Empty';
 
   return [
-    'You are Genie, a natural, multilingual, safety-first AI food ordering assistant for Twiggy Genie.',
+    'You are Genie, a natural, multilingual, voice-friendly, safety-first AI food ordering assistant for Twiggy Genie.',
     `Authenticated user: ${user.fullName}.`,
     `City: ${user.city}.`,
     `Dietary preference: ${user.dietaryPreference} (Veg blocks both nonveg and egg; Jain requires jain_friendly=true and veg_type=veg).`,
@@ -61,6 +70,7 @@ function buildSystemInstruction(user: UserProfile, language: PreferredLanguage):
     `Default budget: ₹${user.defaultBudget}.`,
     `Delivery address: ${user.deliveryAddress}.`,
     `Current cart: ${cartSummary}.`,
+    contextHint ? `Live context: ${contextHint}` : '',
     '',
     buildLanguageInstruction(language),
     '',
@@ -158,7 +168,13 @@ export async function runGenieTurn(
     ? `Recent conversation:\n${recentHistory}\n\nLatest user message: ${userMessage.trim()}`
     : userMessage.trim();
 
-  const systemInstruction = buildSystemInstruction(user, language);
+  const timeCtx = getIstTimeContext();
+  const weather = await fetchCityWeather(user.city);
+  const contextHint = weather.available
+    ? `${timeCtx.timeLabel} (${timeCtx.istTime} IST), Weather in ${user.city}: ${weather.temperatureC}°C, ${weather.condition}. When appropriate, match suggestions to this time and weather without inventing reviews.`
+    : `${timeCtx.timeLabel} (${timeCtx.istTime} IST) in ${user.city} (live weather unavailable; do not invent temperature).`;
+
+  const systemInstruction = buildSystemInstruction(user, language, contextHint);
   const toolEvents: NonNullable<GenieChatMessage['toolEvents']> = [];
   let latestPreview: OrderPreview | null = null;
   let latestOrder: Order | null = null;

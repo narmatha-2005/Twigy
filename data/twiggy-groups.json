@@ -1,0 +1,48 @@
+{
+  "GRP-691A3996": {
+    "groupId": "GRP-691A3996",
+    "shareTokenHash": "4a9479aed2efbfda13a39ef6beb9cd3b62207ba8c0e0e22941e873aa3844e6e0",
+    "title": "Friday Feast",
+    "hostUserId": "usr_314893223fe3",
+    "hostName": "Group Host",
+    "restaurantId": "R001",
+    "restaurantName": "Chaat Hub 1",
+    "city": "Bengaluru",
+    "status": "locked",
+    "participants": [
+      {
+        "participantId": "PRT-0F30CDF4",
+        "participantTokenHash": "49dedc711959f6fd88b7ce194d244a501c7fa81f07483fd514c82341c66a020f",
+        "displayName": "Group Host",
+        "isHost": true,
+        "color": "#f96c06",
+        "items": [],
+        "joinedAt": "2026-12-26T09:07:25.845Z"
+      },
+      {
+        "participantId": "PRT-64278A9B",
+        "participantTokenHash": "43414e40188c22215396d9f6cd26f8e94b166600e9cba062c5cd91561b609938",
+        "displayName": "Priya",
+        "isHost": false,
+        "color": "#5271ff",
+        "items": [
+          {
+            "menuItemId": "D0001",
+            "name": "Mysore Masala Dosa",
+            "priceInr": 343,
+            "quantity": 2,
+            "vegType": "veg",
+            "jainFriendly": false,
+            "spiceLevel": 4,
+            "allergens": [],
+            "addedAt": "2026-12-26T09:07:25.847Z"
+          }
+        ],
+        "joinedAt": "2026-12-26T09:07:25.846Z"
+      }
+    ],
+    "createdAt": "2026-12-26T09:07:25.845Z",
+    "updatedAt": "2026-12-26T09:07:25.847Z",
+    "expiresAt": "2026-12-26T15:07:25.846Z"
+  }
+}

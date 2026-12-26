@@ -11,6 +11,7 @@ import { TwiggyLogo } from '../components/auth/TwiggyLogo';
 import { CartDrawer } from '../components/dashboard/CartDrawer';
 import { DiscoverView } from '../components/dashboard/DiscoverView';
 import { GenieChatView } from '../components/dashboard/GenieChatView';
+import { GroupOrdersTabView } from '../components/dashboard/GroupOrdersTabView';
 import { OrdersView } from '../components/dashboard/OrdersView';
 import { ProfileView } from '../components/dashboard/ProfileView';
 import { useAuth } from '../context/AuthContext';
@@ -30,7 +31,7 @@ import {
 } from '../types';
 import { playStatusChime, playWarningChime } from '../utils/alertSound';
 
-type TabKey = 'genie' | 'discover' | 'orders' | 'profile';
+type TabKey = 'genie' | 'discover' | 'group' | 'orders' | 'profile';
 
 const EMPTY_CART: CartState = {
   items: [],
@@ -359,6 +360,7 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
   const navItems: Array<{ key: TabKey; label: string }> = [
     { key: 'genie', label: 'Genie AI' },
     { key: 'discover', label: 'Discover' },
+    { key: 'group', label: 'Group Orders' },
     { key: 'orders', label: 'Orders' },
     { key: 'profile', label: 'Profile' },
   ];
@@ -476,6 +478,20 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
             cart={cart}
             onAddOrSetItem={handleAddOrSetItem}
             onOpenCart={() => setCartOpen(true)}
+          />
+        )}
+
+        {activeTab === 'group' && (
+          <GroupOrdersTabView
+            user={user}
+            restaurants={restaurants}
+            onToast={showToast}
+            onMergedToCart={async () => {
+              const updatedCart = await apiRequest<CartState>('/api/cart');
+              setCart(updatedCart);
+              setCartPreview(null);
+              setCartOpen(true);
+            }}
           />
         )}
 

@@ -5,6 +5,7 @@ export type VegType = 'veg' | 'egg' | 'nonveg';
 export type PreferredLanguage =
   | 'auto'
   | 'en'
+  | 'hinglish'
   | 'ta'
   | 'tanglish'
   | 'hi'
@@ -17,6 +18,7 @@ export type PreferredLanguage =
 export const ALL_LANGUAGES: PreferredLanguage[] = [
   'auto',
   'en',
+  'hinglish',
   'ta',
   'tanglish',
   'hi',
@@ -30,6 +32,7 @@ export const ALL_LANGUAGES: PreferredLanguage[] = [
 export const LANGUAGE_LABELS: Record<PreferredLanguage, string> = {
   auto: 'Auto-detect',
   en: 'English',
+  hinglish: 'Hinglish',
   ta: 'தமிழ் (Tamil)',
   tanglish: 'Tanglish',
   hi: 'हिन्दी (Hindi)',
@@ -365,6 +368,44 @@ export interface PasswordResetRecord {
   used: boolean;
 }
 
+export interface GroupOrderItem {
+  menuItemId: string;
+  name: string;
+  priceInr: number;
+  quantity: number;
+  vegType: VegType;
+  jainFriendly: boolean;
+  spiceLevel: number;
+  allergens: AllergenKey[];
+  addedAt: string;
+}
+
+export interface GroupParticipant {
+  participantId: string;
+  participantTokenHash: string;
+  displayName: string;
+  isHost: boolean;
+  color: string;
+  items: GroupOrderItem[];
+  joinedAt: string;
+}
+
+export interface GroupOrder {
+  groupId: string;
+  shareTokenHash: string;
+  title: string;
+  hostUserId: string;
+  hostName: string;
+  restaurantId: string;
+  restaurantName: string;
+  city: CityName;
+  status: 'open' | 'locked' | 'checked_out';
+  participants: GroupParticipant[];
+  createdAt: string;
+  updatedAt: string;
+  expiresAt: string;
+}
+
 export interface DatabaseSchema {
   users: Record<string, UserProfile>;
   emailIndex: Record<string, string>;
@@ -374,6 +415,7 @@ export interface DatabaseSchema {
   genieSessions: Record<string, GenieSession>;
   passwordResets: Record<string, PasswordResetRecord>;
   paymentMethods?: Record<string, SavedPaymentMethod>;
+  groupOrders?: Record<string, GroupOrder>;
 }
 
 export interface OfficialIntent {

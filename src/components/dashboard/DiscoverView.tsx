@@ -18,12 +18,14 @@ import {
   ALL_CITIES,
   ALLERGEN_LABELS,
   CartState,
+  CityName,
   DatasetStats,
   MenuApiDish,
   Restaurant,
   ReviewAnalysis,
   UserProfile,
 } from '../../types';
+import { ContextualSuggestionsBar } from './ContextualSuggestionsBar';
 import { ReviewWarningCard } from './ReviewWarningCard';
 
 interface DiscoverViewProps {
@@ -413,6 +415,14 @@ export function DiscoverView({
             : 'Browse verified kitchens across India with real-time dietary and allergen protection.'}
         </p>
       </div>
+
+      {/* Live Time-of-Day & Weather Picks */}
+      <ContextualSuggestionsBar
+        city={(cityFilter !== 'All' ? cityFilter : user.city) as CityName}
+        onAddDish={async (menuItemId) => {
+          await onAddOrSetItem(menuItemId, 1, 'add');
+        }}
+      />
 
       {/* Search, City & Cuisine Controls */}
       <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">

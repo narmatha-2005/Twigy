@@ -4,13 +4,24 @@ import {
   CheckCircle2,
   Globe,
   Loader2,
+  Mic,
+  MicOff,
   Send,
   ShieldCheck,
+  Square,
   Trash2,
   Volume2,
   VolumeX,
   Wrench,
 } from 'lucide-react';
+import {
+  isSpeechRecognitionSupported,
+  isSpeechSynthesisSupported,
+  speakText,
+  startVoiceListening,
+  stopSpeaking,
+  type VoiceListenerHandle,
+} from '../../utils/voice';
 import {
   ALL_LANGUAGES,
   GenieMessage,
@@ -75,16 +86,94 @@ export function GenieChatView({
   const [highValueAcks, setHighValueAcks] = useState<Record<string, boolean>>({});
   const [riskAcks, setRiskAcks] = useState<Record<string, boolean>>({});
   const [paymentByPreview, setPaymentByPreview] = useState<Record<string, PaymentSelectionInput>>({});
+  const [listening, setListening] = useState(false);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [autoSpeak, setAutoSpeak] = useState(false);
+  const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
+  const listenerRef = useRef<VoiceListenerHandle | null>(null);
+  const lastSpokenIdRef = useRef<string | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, sending]);
 
+  // Clean up mic and speech synthesis on unmount
+  useEffect(() => {
+    return () => {
+      listenerRef.current?.stop();
+      stopSpeaking();
+    };
+  }, []);
+
+  // Automatically read aloud new Genie replies when Voice Reply is turned on
+  useEffect(() => {
+    if (!autoSpeak || messages.length === 0) return;
+    const latest = messages[messages.length - 1];
+    if (latest.role !== 'assistant' || latest.id === lastSpokenIdRef.current) return;
+    lastSpokenIdRef.current = latest.id;
+    setSpeakingMsgId(latest.id);
+    speakText(latest.text, latest.language ?? language, () => {
+      setSpeakingMsgId((cur) => (cur === latest.id ? null : cur));
+    });
+  }, [messages, autoSpeak, language]);
+
+  const handleToggleMic = () => {
+    setVoiceError(null);
+    if (listening) {
+      listenerRef.current?.stop();
+      listenerRef.current = null;
+      setListening(false);
+      return;
+    }
+    if (!isSpeechRecognitionSupported()) {
+      setVoiceError('Speech input is not supported in this browser. Try Chrome or Edge.');
+      return;
+    }
+    stopSpeaking();
+    setSpeakingMsgId(null);
+    setListening(true);
+    const handle = startVoiceListening({
+      language,
+      onTranscript: (text) => {
+        setInput(text);
+      },
+      onError: (msg) => {
+        setVoiceError(msg);
+      },
+      onEnd: () => {
+        setListening(false);
+        listenerRef.current = null;
+      },
+    });
+    if (!handle) {
+      setListening(false);
+    } else {
+      listenerRef.current = handle;
+    }
+  };
+
+  const handleToggleSpeakMessage = (msg: GenieMessage) => {
+    if (speakingMsgId === msg.id) {
+      stopSpeaking();
+      setSpeakingMsgId(null);
+      return;
+    }
+    setSpeakingMsgId(msg.id);
+    speakText(msg.text, msg.language ?? language, () => {
+      setSpeakingMsgId((cur) => (cur === msg.id ? null : cur));
+    });
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (listening) {
+      listenerRef.current?.stop();
+      setListening(false);
+    }
     const trimmed = input.trim();
     if (!trimmed || sending) return;
+    setVoiceError(null);
     setInput('');
     await onSendMessage(trimmed);
   };
@@ -141,6 +230,34 @@ export function GenieChatView({
             </select>
           </div>
 
+          {isSpeechSynthesisSupported() && (
+            <button
+              type="button"
+              onClick={() => {
+                setAutoSpeak((prev) => {
+                  const next = !prev;
+                  if (!next) {
+                    stopSpeaking();
+                    setSpeakingMsgId(null);
+                  } else if (messages.length > 0) {
+                    lastSpokenIdRef.current = messages[messages.length - 1].id;
+                  }
+                  return next;
+                });
+              }}
+              title={autoSpeak ? 'Auto voice reply is ON' : 'Turn on auto voice reply (speech out)'}
+              aria-label={autoSpeak ? 'Disable voice replies' : 'Enable voice replies'}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                autoSpeak
+                  ? 'bg-[#f96c06]/20 border-[#f96c06] text-[#ff9b42]'
+                  : 'bg-[#0f1117] border-white/15 text-white/60 hover:text-white'
+              }`}
+            >
+              <Mic className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{autoSpeak ? 'Voice On' : 'Voice Reply'}</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onToggleSound}
@@ -186,7 +303,7 @@ export function GenieChatView({
                 How can I help, {user.fullName.split(' ')[0]}?
               </h3>
               <p className="text-sm text-white/60 leading-relaxed">
-                Describe anything you want to eat in your own words — English, Tamil, Tanglish, Hindi, or any Indian language. I check dietary safety, allergens, budget, restaurant ratings, and track your order live.
+                Type or speak what you want to eat in your own words — English, Hinglish, Tamil, Tanglish, Hindi, or any Indian language. I check dietary safety, allergens, budget, live weather, restaurant ratings, and track your order live.
               </p>
             </div>
           </div>
@@ -222,6 +339,26 @@ export function GenieChatView({
               >
                 {msg.text}
               </div>
+
+              {msg.role === 'assistant' && isSpeechSynthesisSupported() && (
+                <button
+                  type="button"
+                  onClick={() => handleToggleSpeakMessage(msg)}
+                  className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium text-white/45 hover:text-[#ff9b42] hover:bg-white/[0.05] transition-colors cursor-pointer"
+                >
+                  {speakingMsgId === msg.id ? (
+                    <>
+                      <Square className="w-3 h-3 fill-current text-[#ff9b42]" />
+                      <span className="text-[#ff9b42]">Stop speaking</span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="w-3 h-3" />
+                      <span>Listen</span>
+                    </>
+                  )}
+                </button>
+              )}
 
               {/* Subtle MCP tool trace */}
               {msg.toolEvents && msg.toolEvents.length > 0 && (
@@ -415,17 +552,61 @@ export function GenieChatView({
         <div ref={bottomRef} />
       </div>
 
-      {/* Single Common Dynamic Input Box */}
+      {/* Voice feedback bar */}
+      {(listening || voiceError) && (
+        <div
+          className={`px-5 py-2 text-xs flex items-center gap-2 border-t ${
+            voiceError
+              ? 'bg-rose-500/10 border-rose-500/30 text-rose-200'
+              : 'bg-[#f96c06]/10 border-[#f96c06]/30 text-[#ff9b42]'
+          }`}
+        >
+          {voiceError ? (
+            <>
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <span className="flex-1">{voiceError}</span>
+              <button
+                type="button"
+                onClick={() => setVoiceError(null)}
+                className="text-white/60 hover:text-white cursor-pointer"
+              >
+                Dismiss
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="w-2 h-2 rounded-full bg-[#f96c06] animate-pulse" />
+              <span>Listening ({LANGUAGE_LABELS[language]})... Speak your order, then tap Send.</span>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Single Common Dynamic Input Box with Voice Ordering Mic */}
       <form
         onSubmit={handleSubmit}
         className="p-4 border-t border-white/[0.08] bg-[#1a1e29] flex items-center gap-2.5"
       >
+        <button
+          type="button"
+          onClick={handleToggleMic}
+          disabled={sending}
+          aria-label={listening ? 'Stop voice input' : 'Start voice input'}
+          title={listening ? 'Stop listening' : 'Speak your order'}
+          className={`inline-flex items-center justify-center rounded-xl px-3.5 py-3 border transition-colors cursor-pointer disabled:opacity-45 ${
+            listening
+              ? 'bg-rose-600 border-rose-500 text-white animate-pulse'
+              : 'bg-[#0f1117] border-white/15 text-white/75 hover:text-[#ff9b42] hover:border-[#f96c06]/60'
+          }`}
+        >
+          {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+        </button>
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={sending}
-          placeholder="Type what you want to eat in any language..."
+          placeholder={listening ? 'Listening...' : 'Type or speak what you want to eat in any language...'}
           className="flex-1 rounded-xl bg-[#0f1117] border border-white/10 py-3 px-4 text-sm text-white placeholder:text-white/40 outline-none focus-visible:border-[#f96c06] focus-visible:ring-2 focus-visible:ring-[#f96c06]/30"
         />
         <button

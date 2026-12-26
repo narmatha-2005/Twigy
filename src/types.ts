@@ -5,6 +5,7 @@ export type VegType = 'veg' | 'egg' | 'nonveg';
 export type PreferredLanguage =
   | 'auto'
   | 'en'
+  | 'hinglish'
   | 'ta'
   | 'tanglish'
   | 'hi'
@@ -17,6 +18,7 @@ export type PreferredLanguage =
 export const ALL_LANGUAGES: PreferredLanguage[] = [
   'auto',
   'en',
+  'hinglish',
   'ta',
   'tanglish',
   'hi',
@@ -30,6 +32,7 @@ export const ALL_LANGUAGES: PreferredLanguage[] = [
 export const LANGUAGE_LABELS: Record<PreferredLanguage, string> = {
   auto: 'Auto-detect',
   en: 'English',
+  hinglish: 'Hinglish',
   ta: 'தமிழ் (Tamil)',
   tanglish: 'Tanglish',
   hi: 'हिन्दी (Hindi)',
@@ -325,3 +328,80 @@ export interface GenieMessage {
   preview?: OrderPreview | null;
   order?: Order | null;
 }
+
+export interface GroupOrderItem {
+  menuItemId: string;
+  name: string;
+  priceInr: number;
+  quantity: number;
+  vegType: VegType;
+  jainFriendly: boolean;
+  spiceLevel: number;
+  allergens: AllergenKey[];
+  addedAt: string;
+}
+
+export interface GroupParticipantPublic {
+  participantId: string;
+  displayName: string;
+  isHost: boolean;
+  color: string;
+  items: GroupOrderItem[];
+  subtotalInr: number;
+  joinedAt: string;
+}
+
+export interface GroupOrderPublic {
+  groupId: string;
+  title: string;
+  hostName: string;
+  restaurantId: string;
+  restaurantName: string;
+  city: CityName;
+  status: 'open' | 'locked' | 'checked_out';
+  participants: GroupParticipantPublic[];
+  totalItemCount: number;
+  subtotalInr: number;
+  estimatedTaxInr: number;
+  estimatedDeliveryInr: number;
+  totalInr: number;
+  sharePath?: string;
+  createdAt: string;
+  updatedAt: string;
+  expiresAt: string;
+}
+
+export interface ContextualSuggestionItem {
+  menuItemId: string;
+  restaurantId: string;
+  restaurantName: string;
+  cuisine: string;
+  restaurantRating: number;
+  name: string;
+  priceInr: number;
+  spiceLevel: number;
+  prepTimeMins: number;
+  vegType: VegType;
+  reason: string;
+  imageUrl?: string;
+}
+
+export interface ContextualSuggestions {
+  city: CityName;
+  timePeriod: 'breakfast' | 'lunch' | 'evening' | 'dinner' | 'late_night';
+  timeLabel: string;
+  istTime: string;
+  weather: {
+    available: boolean;
+    temperatureC?: number;
+    condition?: string;
+    isRainy?: boolean;
+    isHot?: boolean;
+    isCool?: boolean;
+    source: 'open-meteo' | 'time-only';
+  };
+  headline: string;
+  subline: string;
+  items: ContextualSuggestionItem[];
+}
+

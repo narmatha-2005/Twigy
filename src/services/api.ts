@@ -147,3 +147,98 @@ export function subscribeOrderStream(handlers: OrderStreamHandlers): () => void 
   };
 }
 
+export interface GroupStreamHandlers {
+  onSnapshot?: (group: unknown) => void;
+  onUpdate?: (payload: { group: unknown; reason: string; actorName?: string }) => void;
+  onConnectionChange?: (connected: boolean) => void;
+}
+
+export function subscribeGroupStream(
+  groupId: string,
+  shareToken: string,
+  handlers: GroupStreamHandlers
+): () => void {
+  let aborted = false;
+  let controller: AbortController | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  let attempt = 0;
+
+  const connect = async () => {
+    if (aborted) return;
+    controller = new AbortController();
+    try {
+      const res = await fetch(`/api/groups/${encodeURIComponent(groupId)}/stream`, {
+        method: 'GET',
+        headers: {
+          Accept: 'text/event-stream',
+          'X-Requested-With': 'TwiggyGenie',
+          'x-group-token': shareToken,
+        },
+        credentials: 'same-origin',
+        signal: controller.signal,
+      });
+      if (!res.ok || !res.body) {
+        throw new Error(`Group SSE HTTP ${res.status}`);
+      }
+      attempt = 0;
+      handlers.onConnectionChange?.(true);
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (!aborted) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const frames = buffer.split('\n\n');
+        buffer = frames.pop() ?? '';
+
+        for (const frame of frames) {
+          const lines = frame.split('\n');
+          let eventName = 'message';
+          const dataLines: string[] = [];
+          for (const line of lines) {
+            if (line.startsWith(':')) continue;
+            if (line.startsWith('event:')) eventName = line.slice(6).trim();
+            else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
+          }
+          if (dataLines.length === 0) continue;
+          try {
+            const parsed = JSON.parse(dataLines.join('\n')) as Record<string, unknown>;
+            if (eventName === 'group:snapshot' && parsed.group) {
+              handlers.onSnapshot?.(parsed.group);
+            } else if (eventName === 'group:update' && parsed.group) {
+              handlers.onUpdate?.({
+                group: parsed.group,
+                reason: String(parsed.reason || 'item_updated'),
+                actorName: typeof parsed.actorName === 'string' ? parsed.actorName : undefined,
+              });
+            }
+          } catch {
+            // Skip malformed frame
+          }
+        }
+      }
+    } catch {
+      // Bounded reconnect
+    } finally {
+      handlers.onConnectionChange?.(false);
+      if (!aborted) {
+        const delay = Math.min(10000, 1500 * Math.pow(1.5, attempt));
+        attempt += 1;
+        retryTimer = setTimeout(connect, delay);
+      }
+    }
+  };
+
+  connect();
+
+  return () => {
+    aborted = true;
+    if (retryTimer) clearTimeout(retryTimer);
+    controller?.abort();
+  };
+}
+
+

@@ -52,6 +52,18 @@ import {
 } from './server/mcpTools';
 import { runAllEvalCases } from './server/evalCases';
 import { runGenieTurn } from './server/genie';
+import { subscribeGroupUpdates } from './server/groupEvents';
+import {
+  createGroupOrder,
+  getGroupMenuCatalog,
+  joinGroupOrder,
+  listGroupsForHost,
+  setGroupStatus,
+  toPublicGroup,
+  updateGroupItem,
+  verifyGroupAccess,
+} from './server/groupStore';
+import { getContextualSuggestions } from './server/weatherSuggestions';
 import { UserProfile } from './server/types';
 
 type AuthedRequest = express.Request & {
@@ -557,6 +569,206 @@ app.delete('/api/payments/methods/:methodId', requireAuth, (req, res) => {
     return;
   }
   res.json({ methods: listPaymentMethodsForUser(user.id) });
+});
+
+// --- Time-of-Day & Live Weather Suggestions ---
+app.get('/api/suggestions/context', requireAuth, async (req, res) => {
+  const { user } = req as AuthedRequest;
+  const rawCity = typeof req.query?.city === 'string' && req.query.city.trim()
+    ? sanitizeCity(req.query.city)
+    : user.city;
+  try {
+    const result = await getContextualSuggestions(user, rawCity);
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : 'Unable to load contextual suggestions.' });
+  }
+});
+
+// --- Real-Time Shared-Link Group Orders (SSE) ---
+app.get('/api/groups', requireAuth, (req, res) => {
+  const { user } = req as AuthedRequest;
+  res.json({ groups: listGroupsForHost(user.id) });
+});
+
+app.post('/api/groups', requireAuth, (req, res) => {
+  const { user } = req as AuthedRequest;
+  const restaurantId = typeof req.body?.restaurantId === 'string' ? req.body.restaurantId.trim() : '';
+  const title = typeof req.body?.title === 'string' ? req.body.title : undefined;
+  if (!restaurantId) {
+    res.status(400).json({ error: 'Please select an open restaurant to start a group order.' });
+    return;
+  }
+  const created = createGroupOrder(user, restaurantId, title);
+  if (!created.ok) {
+    res.status(400).json({ error: created.error });
+    return;
+  }
+  res.status(201).json(created);
+});
+
+app.get('/api/groups/:groupId', (req, res) => {
+  const groupId = req.params.groupId.trim().toUpperCase();
+  const shareToken = typeof req.query?.token === 'string' ? req.query.token : (typeof req.headers['x-group-token'] === 'string' ? req.headers['x-group-token'] : undefined);
+  const access = verifyGroupAccess(groupId, shareToken);
+  if (!access.ok) {
+    res.status(access.status).json({ error: access.error });
+    return;
+  }
+  res.json({
+    group: toPublicGroup(access.group),
+    menu: getGroupMenuCatalog(access.group),
+  });
+});
+
+app.get('/api/groups/:groupId/stream', (req, res) => {
+  const groupId = req.params.groupId.trim().toUpperCase();
+  const shareToken = typeof req.query?.token === 'string' ? req.query.token : (typeof req.headers['x-group-token'] === 'string' ? req.headers['x-group-token'] : undefined);
+  const access = verifyGroupAccess(groupId, shareToken);
+  if (!access.ok) {
+    res.status(access.status).json({ error: access.error });
+    return;
+  }
+
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.flushHeaders?.();
+
+  const send = (event: string, data: unknown) => {
+    res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+  };
+
+  send('group:snapshot', {
+    group: toPublicGroup(access.group),
+    timestamp: new Date().toISOString(),
+  });
+
+  const unsubscribe = subscribeGroupUpdates(groupId, (evt) => {
+    send('group:update', {
+      reason: evt.reason,
+      actorName: evt.actorName,
+      group: evt.payload,
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  const keepalive = setInterval(() => {
+    res.write(': keepalive\n\n');
+  }, 15000);
+
+  req.on('close', () => {
+    clearInterval(keepalive);
+    unsubscribe();
+    res.end();
+  });
+});
+
+app.post('/api/groups/:groupId/join', (req, res) => {
+  const groupId = req.params.groupId.trim().toUpperCase();
+  const shareToken = typeof req.body?.shareToken === 'string' ? req.body.shareToken : (typeof req.headers['x-group-token'] === 'string' ? req.headers['x-group-token'] : undefined);
+  const access = verifyGroupAccess(groupId, shareToken);
+  if (!access.ok) {
+    res.status(access.status).json({ error: access.error });
+    return;
+  }
+  const displayName = typeof req.body?.displayName === 'string' ? req.body.displayName : '';
+  const joined = joinGroupOrder(access.group, displayName);
+  if (!joined.ok) {
+    res.status(400).json({ error: joined.error });
+    return;
+  }
+  res.status(201).json(joined);
+});
+
+app.post('/api/groups/:groupId/items', (req, res) => {
+  const groupId = req.params.groupId.trim().toUpperCase();
+  const shareToken = typeof req.body?.shareToken === 'string' ? req.body.shareToken : (typeof req.headers['x-group-token'] === 'string' ? req.headers['x-group-token'] : undefined);
+  const access = verifyGroupAccess(groupId, shareToken);
+  if (!access.ok) {
+    res.status(access.status).json({ error: access.error });
+    return;
+  }
+  const participantId = typeof req.body?.participantId === 'string' ? req.body.participantId.trim() : '';
+  const participantToken = typeof req.body?.participantToken === 'string' ? req.body.participantToken.trim() : undefined;
+  const menuItemId = typeof req.body?.menuItemId === 'string' ? req.body.menuItemId.trim() : '';
+  const quantity = Number(req.body?.quantity);
+  if (!participantId || !menuItemId) {
+    res.status(400).json({ error: 'participantId and menuItemId are required.' });
+    return;
+  }
+  const updated = updateGroupItem(access.group, participantId, menuItemId, quantity, {
+    participantToken,
+    isHost: access.isHost,
+  });
+  if (!updated.ok) {
+    res.status(updated.status).json({ error: updated.error });
+    return;
+  }
+  res.json(updated);
+});
+
+app.post('/api/groups/:groupId/status', requireAuth, (req, res) => {
+  const { user } = req as AuthedRequest;
+  const groupId = req.params.groupId.trim().toUpperCase();
+  const access = verifyGroupAccess(groupId, undefined, user.id);
+  if (!access.ok || !access.isHost) {
+    res.status(403).json({ error: 'Only the group host can lock or unlock this order.' });
+    return;
+  }
+  const next = req.body?.status;
+  if (next !== 'open' && next !== 'locked') {
+    res.status(400).json({ error: 'Status must be "open" or "locked".' });
+    return;
+  }
+  res.json({ group: setGroupStatus(access.group, next) });
+});
+
+app.post('/api/groups/:groupId/merge-to-cart', requireAuth, (req, res) => {
+  const { user } = req as AuthedRequest;
+  const groupId = req.params.groupId.trim().toUpperCase();
+  const access = verifyGroupAccess(groupId, undefined, user.id);
+  if (!access.ok || !access.isHost) {
+    res.status(403).json({ error: 'Only the group host can merge items into checkout.' });
+    return;
+  }
+  const aggregated = new Map<string, number>();
+  for (const p of access.group.participants) {
+    for (const item of p.items) {
+      aggregated.set(item.menuItemId, (aggregated.get(item.menuItemId) ?? 0) + item.quantity);
+    }
+  }
+  if (aggregated.size === 0) {
+    res.status(400).json({ error: 'No items have been added to this group order yet.' });
+    return;
+  }
+
+  const blocked: string[] = [];
+  let addedCount = 0;
+  for (const [menuItemId, qty] of aggregated.entries()) {
+    const result = executeMcpTool('add_to_cart', { menu_item_id: menuItemId, quantity: qty, mode: 'set' }, user);
+    if (!result.ok) {
+      blocked.push(result.error || menuItemId);
+    } else {
+      addedCount += 1;
+    }
+  }
+  if (addedCount === 0) {
+    res.status(400).json({
+      error: blocked[0] || 'None of the group items passed your dietary/allergen safety checks.',
+      blocked,
+    });
+    return;
+  }
+  setGroupStatus(access.group, 'locked');
+  const cartView = executeMcpTool('view_cart', {}, user).data;
+  res.json({
+    mergedCount: addedCount,
+    blocked,
+    cart: cartView,
+    group: toPublicGroup(access.group),
+  });
 });
 
 // --- M3: MCP Server (8 Required Tools + JSON-RPC 2.0) ---

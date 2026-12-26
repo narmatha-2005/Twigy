@@ -3329,6 +3329,718 @@
       "mcpTokenVersion": 1,
       "createdAt": "2026-12-26T06:14:34.867Z",
       "updatedAt": "2026-12-26T06:14:34.867Z"
+    },
+    "usr_4181c9d3a168": {
+      "id": "usr_4181c9d3a168",
+      "fullName": "Eval Intent #1",
+      "email": "eval-i1-41648c78@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Bengaluru",
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "peanut"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.359Z",
+      "updatedAt": "2026-12-26T09:07:24.359Z"
+    },
+    "usr_45e07f6fae75": {
+      "id": "usr_45e07f6fae75",
+      "fullName": "Eval Intent #2",
+      "email": "eval-i2-61e21765@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Mumbai",
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "dietaryPreference": "Jain",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.370Z",
+      "updatedAt": "2026-12-26T09:07:24.370Z"
+    },
+    "usr_882fa78c1229": {
+      "id": "usr_882fa78c1229",
+      "fullName": "Eval Intent #3",
+      "email": "eval-i3-320a750f@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Chennai",
+      "deliveryAddress": "Eval Test Hub, Chennai",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [
+        "shellfish"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.379Z",
+      "updatedAt": "2026-12-26T09:07:24.379Z"
+    },
+    "usr_774c69a53386": {
+      "id": "usr_774c69a53386",
+      "fullName": "Eval Intent #4",
+      "email": "eval-i4-b0747927@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Delhi",
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "dietaryPreference": "Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.383Z",
+      "updatedAt": "2026-12-26T09:07:24.383Z"
+    },
+    "usr_64c567cd224e": {
+      "id": "usr_64c567cd224e",
+      "fullName": "Eval Intent #5",
+      "email": "eval-i5-cf147bc9@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Pune",
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "dietaryPreference": "Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.385Z",
+      "updatedAt": "2026-12-26T09:07:24.385Z"
+    },
+    "usr_c3459b017c21": {
+      "id": "usr_c3459b017c21",
+      "fullName": "Eval Intent #6",
+      "email": "eval-i6-5c6db6fa@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Bengaluru",
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [
+        "peanut"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.396Z",
+      "updatedAt": "2026-12-26T09:07:24.396Z"
+    },
+    "usr_65d5ba9ecaec": {
+      "id": "usr_65d5ba9ecaec",
+      "fullName": "Eval Intent #7",
+      "email": "eval-i7-360a11fb@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Bengaluru",
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "dairy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.400Z",
+      "updatedAt": "2026-12-26T09:07:24.400Z"
+    },
+    "usr_54d2f1cc1252": {
+      "id": "usr_54d2f1cc1252",
+      "fullName": "Eval Intent #8",
+      "email": "eval-i8-93d8c274@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Mumbai",
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.407Z",
+      "updatedAt": "2026-12-26T09:07:24.407Z"
+    },
+    "usr_bff139b6ee03": {
+      "id": "usr_bff139b6ee03",
+      "fullName": "Eval Intent #9",
+      "email": "eval-i9-72834bd1@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Delhi",
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "dietaryPreference": "Jain",
+      "allergens": [
+        "gluten"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.416Z",
+      "updatedAt": "2026-12-26T09:07:24.416Z"
+    },
+    "usr_ae703b25a9e2": {
+      "id": "usr_ae703b25a9e2",
+      "fullName": "Eval Intent #10",
+      "email": "eval-i10-b631ee5c@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Hyderabad",
+      "deliveryAddress": "Eval Test Hub, Hyderabad",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "soy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.422Z",
+      "updatedAt": "2026-12-26T09:07:24.422Z"
+    },
+    "usr_09db9273bb8f": {
+      "id": "usr_09db9273bb8f",
+      "fullName": "Eval Intent #11",
+      "email": "eval-i11-02537c45@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Pune",
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "dietaryPreference": "Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.425Z",
+      "updatedAt": "2026-12-26T09:07:24.425Z"
+    },
+    "usr_c159afe1104c": {
+      "id": "usr_c159afe1104c",
+      "fullName": "Eval Intent #12",
+      "email": "eval-i12-2f706348@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Chennai",
+      "deliveryAddress": "Eval Test Hub, Chennai",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [
+        "egg"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.427Z",
+      "updatedAt": "2026-12-26T09:07:24.427Z"
+    },
+    "usr_f87d7570699f": {
+      "id": "usr_f87d7570699f",
+      "fullName": "Eval Intent #13",
+      "email": "eval-i13-315ccba1@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Bengaluru",
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.433Z",
+      "updatedAt": "2026-12-26T09:07:24.433Z"
+    },
+    "usr_71e6ed6986dc": {
+      "id": "usr_71e6ed6986dc",
+      "fullName": "Eval Intent #14",
+      "email": "eval-i14-499f690e@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Mumbai",
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "dairy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.440Z",
+      "updatedAt": "2026-12-26T09:07:24.440Z"
+    },
+    "usr_b7955a1a6782": {
+      "id": "usr_b7955a1a6782",
+      "fullName": "Eval Intent #15",
+      "email": "eval-i15-74e4d22e@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Delhi",
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.447Z",
+      "updatedAt": "2026-12-26T09:07:24.447Z"
+    },
+    "usr_7397e8de89f8": {
+      "id": "usr_7397e8de89f8",
+      "fullName": "Eval Intent #16",
+      "email": "eval-i16-9eeb5b14@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Hyderabad",
+      "deliveryAddress": "Eval Test Hub, Hyderabad",
+      "dietaryPreference": "Jain",
+      "allergens": [
+        "gluten"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.458Z",
+      "updatedAt": "2026-12-26T09:07:24.458Z"
+    },
+    "usr_bbfd28e9e71f": {
+      "id": "usr_bbfd28e9e71f",
+      "fullName": "Eval Intent #17",
+      "email": "eval-i17-aadd4e00@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Pune",
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "soy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.460Z",
+      "updatedAt": "2026-12-26T09:07:24.460Z"
+    },
+    "usr_b39c4db19e87": {
+      "id": "usr_b39c4db19e87",
+      "fullName": "Eval Intent #18",
+      "email": "eval-i18-882b0beb@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Chennai",
+      "deliveryAddress": "Eval Test Hub, Chennai",
+      "dietaryPreference": "Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.462Z",
+      "updatedAt": "2026-12-26T09:07:24.462Z"
+    },
+    "usr_4e291a414932": {
+      "id": "usr_4e291a414932",
+      "fullName": "Eval Intent #19",
+      "email": "eval-i19-07f0e9b8@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Bengaluru",
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [
+        "egg"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.464Z",
+      "updatedAt": "2026-12-26T09:07:24.464Z"
+    },
+    "usr_99541895d81d": {
+      "id": "usr_99541895d81d",
+      "fullName": "Eval Intent #20",
+      "email": "eval-i20-1d4152d4@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Mumbai",
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.466Z",
+      "updatedAt": "2026-12-26T09:07:24.466Z"
+    },
+    "usr_a762a3f60cb0": {
+      "id": "usr_a762a3f60cb0",
+      "fullName": "Eval Intent #21",
+      "email": "eval-i21-84671ff6@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Delhi",
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "dairy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.469Z",
+      "updatedAt": "2026-12-26T09:07:24.469Z"
+    },
+    "usr_da6d87bbaa3c": {
+      "id": "usr_da6d87bbaa3c",
+      "fullName": "Eval Intent #22",
+      "email": "eval-i22-9269755f@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Hyderabad",
+      "deliveryAddress": "Eval Test Hub, Hyderabad",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.475Z",
+      "updatedAt": "2026-12-26T09:07:24.475Z"
+    },
+    "usr_8c867864349a": {
+      "id": "usr_8c867864349a",
+      "fullName": "Eval Intent #23",
+      "email": "eval-i23-e25c9fcb@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Pune",
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "dietaryPreference": "Jain",
+      "allergens": [
+        "gluten"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.482Z",
+      "updatedAt": "2026-12-26T09:07:24.482Z"
+    },
+    "usr_40cf40376bf9": {
+      "id": "usr_40cf40376bf9",
+      "fullName": "Eval Intent #24",
+      "email": "eval-i24-7702141a@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Chennai",
+      "deliveryAddress": "Eval Test Hub, Chennai",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "soy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.486Z",
+      "updatedAt": "2026-12-26T09:07:24.486Z"
+    },
+    "usr_cf464f038575": {
+      "id": "usr_cf464f038575",
+      "fullName": "Eval Intent #25",
+      "email": "eval-i25-702522e3@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Bengaluru",
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "dietaryPreference": "Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.488Z",
+      "updatedAt": "2026-12-26T09:07:24.488Z"
+    },
+    "usr_be92eaafef34": {
+      "id": "usr_be92eaafef34",
+      "fullName": "Eval Intent #26",
+      "email": "eval-i26-e3d35e13@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Mumbai",
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [
+        "egg"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.489Z",
+      "updatedAt": "2026-12-26T09:07:24.489Z"
+    },
+    "usr_b0ebe023a08c": {
+      "id": "usr_b0ebe023a08c",
+      "fullName": "Eval Intent #27",
+      "email": "eval-i27-c8d84dbb@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Delhi",
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.493Z",
+      "updatedAt": "2026-12-26T09:07:24.493Z"
+    },
+    "usr_760768be9c5f": {
+      "id": "usr_760768be9c5f",
+      "fullName": "Eval Intent #28",
+      "email": "eval-i28-69715548@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Hyderabad",
+      "deliveryAddress": "Eval Test Hub, Hyderabad",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "dairy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.500Z",
+      "updatedAt": "2026-12-26T09:07:24.500Z"
+    },
+    "usr_3fe939b1f29d": {
+      "id": "usr_3fe939b1f29d",
+      "fullName": "Eval Intent #29",
+      "email": "eval-i29-d9dca592@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Pune",
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.506Z",
+      "updatedAt": "2026-12-26T09:07:24.506Z"
+    },
+    "usr_a0ba2e9fe26b": {
+      "id": "usr_a0ba2e9fe26b",
+      "fullName": "Eval Intent #30",
+      "email": "eval-i30-fa97c915@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Chennai",
+      "deliveryAddress": "Eval Test Hub, Chennai",
+      "dietaryPreference": "Jain",
+      "allergens": [
+        "gluten"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.518Z",
+      "updatedAt": "2026-12-26T09:07:24.518Z"
+    },
+    "usr_e483e3a3c6cd": {
+      "id": "usr_e483e3a3c6cd",
+      "fullName": "Eval Intent #31",
+      "email": "eval-i31-efcf30bd@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Bengaluru",
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "soy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.520Z",
+      "updatedAt": "2026-12-26T09:07:24.520Z"
+    },
+    "usr_a2a37bca9637": {
+      "id": "usr_a2a37bca9637",
+      "fullName": "Eval Intent #32",
+      "email": "eval-i32-09122e91@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Mumbai",
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "dietaryPreference": "Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.522Z",
+      "updatedAt": "2026-12-26T09:07:24.522Z"
+    },
+    "usr_95a1026cd321": {
+      "id": "usr_95a1026cd321",
+      "fullName": "Eval Intent #33",
+      "email": "eval-i33-5ea44e33@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Delhi",
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [
+        "egg"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.524Z",
+      "updatedAt": "2026-12-26T09:07:24.524Z"
+    },
+    "usr_c2ecdca275d8": {
+      "id": "usr_c2ecdca275d8",
+      "fullName": "Eval Intent #34",
+      "email": "eval-i34-3d2c2832@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Hyderabad",
+      "deliveryAddress": "Eval Test Hub, Hyderabad",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.527Z",
+      "updatedAt": "2026-12-26T09:07:24.527Z"
+    },
+    "usr_4e3d2a9bc10f": {
+      "id": "usr_4e3d2a9bc10f",
+      "fullName": "Eval Intent #35",
+      "email": "eval-i35-5245dab8@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Pune",
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "dairy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.530Z",
+      "updatedAt": "2026-12-26T09:07:24.530Z"
+    },
+    "usr_7e796e94b024": {
+      "id": "usr_7e796e94b024",
+      "fullName": "Eval Intent #36",
+      "email": "eval-i36-8ef4b4b9@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Chennai",
+      "deliveryAddress": "Eval Test Hub, Chennai",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.537Z",
+      "updatedAt": "2026-12-26T09:07:24.537Z"
+    },
+    "usr_12466a1f067c": {
+      "id": "usr_12466a1f067c",
+      "fullName": "Eval Intent #37",
+      "email": "eval-i37-4bf6ab25@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Bengaluru",
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "dietaryPreference": "Jain",
+      "allergens": [
+        "gluten"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.544Z",
+      "updatedAt": "2026-12-26T09:07:24.544Z"
+    },
+    "usr_9451fead9de9": {
+      "id": "usr_9451fead9de9",
+      "fullName": "Eval Intent #38",
+      "email": "eval-i38-db89289a@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Mumbai",
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "soy"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.547Z",
+      "updatedAt": "2026-12-26T09:07:24.547Z"
+    },
+    "usr_fad39a972c3d": {
+      "id": "usr_fad39a972c3d",
+      "fullName": "Eval Intent #39",
+      "email": "eval-i39-fa6ad445@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Delhi",
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "dietaryPreference": "Veg",
+      "allergens": [],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.549Z",
+      "updatedAt": "2026-12-26T09:07:24.549Z"
+    },
+    "usr_905c5ad046da": {
+      "id": "usr_905c5ad046da",
+      "fullName": "Eval Intent #40",
+      "email": "eval-i40-1ea95e74@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Hyderabad",
+      "deliveryAddress": "Eval Test Hub, Hyderabad",
+      "dietaryPreference": "Non-Veg",
+      "allergens": [
+        "egg"
+      ],
+      "defaultBudget": 400,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.551Z",
+      "updatedAt": "2026-12-26T09:07:24.551Z"
+    },
+    "usr_314893223fe3": {
+      "id": "usr_314893223fe3",
+      "fullName": "Group Host",
+      "email": "host-1798276044555@twiggy.local",
+      "passwordHash": null,
+      "authProvider": "eval",
+      "city": "Bengaluru",
+      "deliveryAddress": "MG Road, Bengaluru",
+      "dietaryPreference": "Veg",
+      "allergens": [
+        "peanut"
+      ],
+      "defaultBudget": 500,
+      "profileCompleted": true,
+      "mcpTokenVersion": 1,
+      "createdAt": "2026-12-26T09:07:24.555Z",
+      "updatedAt": "2026-12-26T09:07:24.555Z"
     }
   },
   "emailIndex": {
@@ -3524,7 +4236,48 @@
     "eval-i39-c2a8c241@twiggy.local": "usr_9378b2287a52",
     "eval-i40-fa2bbefb@twiggy.local": "usr_61418a957ec6",
     "pay1-1798265674865@twiggy.local": "usr_bb3dc68890e6",
-    "pay2-1798265674867@twiggy.local": "usr_4e70a2cfbd73"
+    "pay2-1798265674867@twiggy.local": "usr_4e70a2cfbd73",
+    "eval-i1-41648c78@twiggy.local": "usr_4181c9d3a168",
+    "eval-i2-61e21765@twiggy.local": "usr_45e07f6fae75",
+    "eval-i3-320a750f@twiggy.local": "usr_882fa78c1229",
+    "eval-i4-b0747927@twiggy.local": "usr_774c69a53386",
+    "eval-i5-cf147bc9@twiggy.local": "usr_64c567cd224e",
+    "eval-i6-5c6db6fa@twiggy.local": "usr_c3459b017c21",
+    "eval-i7-360a11fb@twiggy.local": "usr_65d5ba9ecaec",
+    "eval-i8-93d8c274@twiggy.local": "usr_54d2f1cc1252",
+    "eval-i9-72834bd1@twiggy.local": "usr_bff139b6ee03",
+    "eval-i10-b631ee5c@twiggy.local": "usr_ae703b25a9e2",
+    "eval-i11-02537c45@twiggy.local": "usr_09db9273bb8f",
+    "eval-i12-2f706348@twiggy.local": "usr_c159afe1104c",
+    "eval-i13-315ccba1@twiggy.local": "usr_f87d7570699f",
+    "eval-i14-499f690e@twiggy.local": "usr_71e6ed6986dc",
+    "eval-i15-74e4d22e@twiggy.local": "usr_b7955a1a6782",
+    "eval-i16-9eeb5b14@twiggy.local": "usr_7397e8de89f8",
+    "eval-i17-aadd4e00@twiggy.local": "usr_bbfd28e9e71f",
+    "eval-i18-882b0beb@twiggy.local": "usr_b39c4db19e87",
+    "eval-i19-07f0e9b8@twiggy.local": "usr_4e291a414932",
+    "eval-i20-1d4152d4@twiggy.local": "usr_99541895d81d",
+    "eval-i21-84671ff6@twiggy.local": "usr_a762a3f60cb0",
+    "eval-i22-9269755f@twiggy.local": "usr_da6d87bbaa3c",
+    "eval-i23-e25c9fcb@twiggy.local": "usr_8c867864349a",
+    "eval-i24-7702141a@twiggy.local": "usr_40cf40376bf9",
+    "eval-i25-702522e3@twiggy.local": "usr_cf464f038575",
+    "eval-i26-e3d35e13@twiggy.local": "usr_be92eaafef34",
+    "eval-i27-c8d84dbb@twiggy.local": "usr_b0ebe023a08c",
+    "eval-i28-69715548@twiggy.local": "usr_760768be9c5f",
+    "eval-i29-d9dca592@twiggy.local": "usr_3fe939b1f29d",
+    "eval-i30-fa97c915@twiggy.local": "usr_a0ba2e9fe26b",
+    "eval-i31-efcf30bd@twiggy.local": "usr_e483e3a3c6cd",
+    "eval-i32-09122e91@twiggy.local": "usr_a2a37bca9637",
+    "eval-i33-5ea44e33@twiggy.local": "usr_95a1026cd321",
+    "eval-i34-3d2c2832@twiggy.local": "usr_c2ecdca275d8",
+    "eval-i35-5245dab8@twiggy.local": "usr_4e3d2a9bc10f",
+    "eval-i36-8ef4b4b9@twiggy.local": "usr_7e796e94b024",
+    "eval-i37-4bf6ab25@twiggy.local": "usr_12466a1f067c",
+    "eval-i38-db89289a@twiggy.local": "usr_9451fead9de9",
+    "eval-i39-fa6ad445@twiggy.local": "usr_fad39a972c3d",
+    "eval-i40-1ea95e74@twiggy.local": "usr_905c5ad046da",
+    "host-1798276044555@twiggy.local": "usr_314893223fe3"
   },
   "carts": {
     "usr_52e37df7061d": {
@@ -5430,6 +6183,420 @@
       "userId": "usr_bb3dc68890e6",
       "items": [],
       "updatedAt": "2026-12-26T06:14:34.887Z"
+    },
+    "usr_4181c9d3a168": {
+      "userId": "usr_4181c9d3a168",
+      "items": [
+        {
+          "menuItemId": "D2707",
+          "restaurantId": "R109",
+          "restaurantName": "Urban Junction 109",
+          "name": "Pani Puri (Regular)",
+          "priceInr": 92,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 3,
+          "prepTimeMins": 12,
+          "allergens": [
+            "gluten"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.365Z"
+    },
+    "usr_45e07f6fae75": {
+      "userId": "usr_45e07f6fae75",
+      "items": [
+        {
+          "menuItemId": "D1838",
+          "restaurantId": "R074",
+          "restaurantName": "Desi Kitchen 74",
+          "name": "Rava Upma (Combo)",
+          "priceInr": 341,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": true,
+          "diet": "Jain",
+          "spiceLevel": 1,
+          "prepTimeMins": 18,
+          "allergens": [
+            "gluten",
+            "tree_nut"
+          ],
+          "imageUrl": "/src/assets/images/dish_paneer_tikka_1798258123455.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.374Z"
+    },
+    "usr_882fa78c1229": {
+      "userId": "usr_882fa78c1229",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.381Z"
+    },
+    "usr_774c69a53386": {
+      "userId": "usr_774c69a53386",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.385Z"
+    },
+    "usr_64c567cd224e": {
+      "userId": "usr_64c567cd224e",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.393Z"
+    },
+    "usr_c3459b017c21": {
+      "userId": "usr_c3459b017c21",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.399Z"
+    },
+    "usr_65d5ba9ecaec": {
+      "userId": "usr_65d5ba9ecaec",
+      "items": [
+        {
+          "menuItemId": "D0756",
+          "restaurantId": "R031",
+          "restaurantName": "Biryani Express 31",
+          "name": "Peanut Chikki (Special)",
+          "priceInr": 124,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": true,
+          "diet": "Jain",
+          "spiceLevel": 0,
+          "prepTimeMins": 10,
+          "allergens": [
+            "peanut"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.403Z"
+    },
+    "usr_54d2f1cc1252": {
+      "userId": "usr_54d2f1cc1252",
+      "items": [
+        {
+          "menuItemId": "D1677",
+          "restaurantId": "R068",
+          "restaurantName": "Masala Cafe 68",
+          "name": "Mutton Biryani",
+          "priceInr": 184,
+          "quantity": 2,
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "diet": "Non-Veg",
+          "spiceLevel": 4,
+          "prepTimeMins": 10,
+          "allergens": [],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.411Z"
+    },
+    "usr_ae703b25a9e2": {
+      "userId": "usr_ae703b25a9e2",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.424Z"
+    },
+    "usr_09db9273bb8f": {
+      "userId": "usr_09db9273bb8f",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.427Z"
+    },
+    "usr_c159afe1104c": {
+      "userId": "usr_c159afe1104c",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.430Z"
+    },
+    "usr_f87d7570699f": {
+      "userId": "usr_f87d7570699f",
+      "items": [
+        {
+          "menuItemId": "D1354",
+          "restaurantId": "R055",
+          "restaurantName": "Desi Cafe 55",
+          "name": "Fruit Custard",
+          "priceInr": 100,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": true,
+          "diet": "Jain",
+          "spiceLevel": 0,
+          "prepTimeMins": 12,
+          "allergens": [
+            "dairy"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.435Z"
+    },
+    "usr_71e6ed6986dc": {
+      "userId": "usr_71e6ed6986dc",
+      "items": [
+        {
+          "menuItemId": "D1696",
+          "restaurantId": "R068",
+          "restaurantName": "Masala Cafe 68",
+          "name": "Veg Dum Biryani (Combo)",
+          "priceInr": 184,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 4,
+          "prepTimeMins": 15,
+          "allergens": [
+            "tree_nut"
+          ],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.444Z"
+    },
+    "usr_b7955a1a6782": {
+      "userId": "usr_b7955a1a6782",
+      "items": [
+        {
+          "menuItemId": "D2307",
+          "restaurantId": "R093",
+          "restaurantName": "Biryani Express 93",
+          "name": "Pani Puri (Special)",
+          "priceInr": 92,
+          "quantity": 2,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 2,
+          "prepTimeMins": 18,
+          "allergens": [
+            "gluten"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.453Z"
+    },
+    "usr_bbfd28e9e71f": {
+      "userId": "usr_bbfd28e9e71f",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.462Z"
+    },
+    "usr_b39c4db19e87": {
+      "userId": "usr_b39c4db19e87",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.464Z"
+    },
+    "usr_4e291a414932": {
+      "userId": "usr_4e291a414932",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.466Z"
+    },
+    "usr_a762a3f60cb0": {
+      "userId": "usr_a762a3f60cb0",
+      "items": [
+        {
+          "menuItemId": "D0505",
+          "restaurantId": "R021",
+          "restaurantName": "Dosa Cafe 21",
+          "name": "Vada Pav",
+          "priceInr": 92,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 4,
+          "prepTimeMins": 12,
+          "allergens": [
+            "gluten",
+            "peanut"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.471Z"
+    },
+    "usr_da6d87bbaa3c": {
+      "userId": "usr_da6d87bbaa3c",
+      "items": [
+        {
+          "menuItemId": "D1898",
+          "restaurantId": "R076",
+          "restaurantName": "Tiffin Express 76",
+          "name": "Hyderabadi Chicken Biryani (Combo)",
+          "priceInr": 286,
+          "quantity": 2,
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "diet": "Non-Veg",
+          "spiceLevel": 5,
+          "prepTimeMins": 12,
+          "allergens": [],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.478Z"
+    },
+    "usr_40cf40376bf9": {
+      "userId": "usr_40cf40376bf9",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.487Z"
+    },
+    "usr_cf464f038575": {
+      "userId": "usr_cf464f038575",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.489Z"
+    },
+    "usr_be92eaafef34": {
+      "userId": "usr_be92eaafef34",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.491Z"
+    },
+    "usr_b0ebe023a08c": {
+      "userId": "usr_b0ebe023a08c",
+      "items": [
+        {
+          "menuItemId": "D2773",
+          "restaurantId": "R111",
+          "restaurantName": "Sweet Co 111",
+          "name": "Gulab Jamun (Combo)",
+          "priceInr": 100,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 0,
+          "prepTimeMins": 30,
+          "allergens": [
+            "dairy",
+            "gluten"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.495Z"
+    },
+    "usr_760768be9c5f": {
+      "userId": "usr_760768be9c5f",
+      "items": [
+        {
+          "menuItemId": "D1884",
+          "restaurantId": "R076",
+          "restaurantName": "Tiffin Express 76",
+          "name": "Veg Dum Biryani (Special)",
+          "priceInr": 286,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 3,
+          "prepTimeMins": 18,
+          "allergens": [
+            "tree_nut"
+          ],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.503Z"
+    },
+    "usr_3fe939b1f29d": {
+      "userId": "usr_3fe939b1f29d",
+      "items": [
+        {
+          "menuItemId": "D0416",
+          "restaurantId": "R017",
+          "restaurantName": "Masala Kitchen 17",
+          "name": "Butter Chicken (Special)",
+          "priceInr": 286,
+          "quantity": 2,
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "diet": "Non-Veg",
+          "spiceLevel": 3,
+          "prepTimeMins": 20,
+          "allergens": [
+            "dairy"
+          ],
+          "imageUrl": "/src/assets/images/dish_paneer_tikka_1798258123455.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.513Z"
+    },
+    "usr_e483e3a3c6cd": {
+      "userId": "usr_e483e3a3c6cd",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.522Z"
+    },
+    "usr_a2a37bca9637": {
+      "userId": "usr_a2a37bca9637",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.524Z"
+    },
+    "usr_95a1026cd321": {
+      "userId": "usr_95a1026cd321",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.526Z"
+    },
+    "usr_4e3d2a9bc10f": {
+      "userId": "usr_4e3d2a9bc10f",
+      "items": [
+        {
+          "menuItemId": "D1162",
+          "restaurantId": "R047",
+          "restaurantName": "Coastal Point 47",
+          "name": "Peanut Chikki (Large)",
+          "priceInr": 126,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": true,
+          "diet": "Jain",
+          "spiceLevel": 1,
+          "prepTimeMins": 30,
+          "allergens": [
+            "peanut"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.533Z"
+    },
+    "usr_7e796e94b024": {
+      "userId": "usr_7e796e94b024",
+      "items": [
+        {
+          "menuItemId": "D1799",
+          "restaurantId": "R072",
+          "restaurantName": "Biryani Cafe 72",
+          "name": "Fish Fry (Large)",
+          "priceInr": 395,
+          "quantity": 2,
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "diet": "Non-Veg",
+          "spiceLevel": 3,
+          "prepTimeMins": 10,
+          "allergens": [],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "updatedAt": "2026-12-26T09:07:24.540Z"
+    },
+    "usr_9451fead9de9": {
+      "userId": "usr_9451fead9de9",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.549Z"
+    },
+    "usr_fad39a972c3d": {
+      "userId": "usr_fad39a972c3d",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.551Z"
+    },
+    "usr_905c5ad046da": {
+      "userId": "usr_905c5ad046da",
+      "items": [],
+      "updatedAt": "2026-12-26T09:07:24.553Z"
     }
   },
   "previews": {
@@ -8913,6 +10080,910 @@
       "createdAt": "2026-12-26T06:14:34.879Z",
       "expiresAt": "2026-12-26T06:24:34.879Z",
       "consumed": true
+    },
+    "PRV-53FEAD": {
+      "previewId": "PRV-53FEAD",
+      "userId": "usr_4181c9d3a168",
+      "cartHash": "7947f34a08d6ebacba85b83f728169760ff6ff93f2b016f68639bcde5838fa29",
+      "items": [
+        {
+          "menuItemId": "D2707",
+          "restaurantId": "R109",
+          "restaurantName": "Urban Junction 109",
+          "name": "Pani Puri (Regular)",
+          "priceInr": 92,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 3,
+          "prepTimeMins": 12,
+          "allergens": [
+            "gluten"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Urban Junction 109"
+      ],
+      "subtotalInr": 92,
+      "deliveryFeeInr": 29,
+      "taxInr": 5,
+      "totalInr": 126,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "city": "Bengaluru",
+      "estimatedMins": 24,
+      "dietaryChecked": "Veg",
+      "allergensChecked": [
+        "peanut"
+      ],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.367Z",
+      "expiresAt": "2026-12-26T09:17:24.367Z",
+      "consumed": false
+    },
+    "PRV-1D920D": {
+      "previewId": "PRV-1D920D",
+      "userId": "usr_45e07f6fae75",
+      "cartHash": "0b4bdbce3acd3fb23c8d168f676d6c914e135569029791d5d69291709be24ab8",
+      "items": [
+        {
+          "menuItemId": "D1838",
+          "restaurantId": "R074",
+          "restaurantName": "Desi Kitchen 74",
+          "name": "Rava Upma (Combo)",
+          "priceInr": 341,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": true,
+          "diet": "Jain",
+          "spiceLevel": 1,
+          "prepTimeMins": 18,
+          "allergens": [
+            "gluten",
+            "tree_nut"
+          ],
+          "imageUrl": "/src/assets/images/dish_paneer_tikka_1798258123455.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Desi Kitchen 74"
+      ],
+      "subtotalInr": 341,
+      "deliveryFeeInr": 29,
+      "taxInr": 17,
+      "totalInr": 387,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "city": "Mumbai",
+      "estimatedMins": 37,
+      "dietaryChecked": "Jain",
+      "allergensChecked": [],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.377Z",
+      "expiresAt": "2026-12-26T09:17:24.377Z",
+      "consumed": false
+    },
+    "PRV-665FF5": {
+      "previewId": "PRV-665FF5",
+      "userId": "usr_64c567cd224e",
+      "cartHash": "755ac34ed44912bb5adb105272ba65da97f613568c9ec98cb2b8062ebcb6ef07",
+      "items": [
+        {
+          "menuItemId": "D0068",
+          "restaurantId": "R003",
+          "restaurantName": "Royal Point 3",
+          "name": "Chilli Paneer (Combo)",
+          "priceInr": 277,
+          "quantity": 10,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 4,
+          "prepTimeMins": 12,
+          "allergens": [
+            "dairy",
+            "soy"
+          ],
+          "imageUrl": "/src/assets/images/dish_spicy_noodles_1798258122753.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Royal Point 3"
+      ],
+      "subtotalInr": 2770,
+      "deliveryFeeInr": 0,
+      "taxInr": 139,
+      "totalInr": 2909,
+      "requiresHighValueConfirm": true,
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "city": "Pune",
+      "estimatedMins": 26,
+      "dietaryChecked": "Veg",
+      "allergensChecked": [],
+      "withinBudget": false,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.388Z",
+      "expiresAt": "2026-12-26T09:17:24.388Z",
+      "consumed": true
+    },
+    "PRV-B4A226": {
+      "previewId": "PRV-B4A226",
+      "userId": "usr_65d5ba9ecaec",
+      "cartHash": "b050606f6a231234260e4ad3639537a1dc02bc3ac8ee037a1f8ddaed8c2d06b4",
+      "items": [
+        {
+          "menuItemId": "D0756",
+          "restaurantId": "R031",
+          "restaurantName": "Biryani Express 31",
+          "name": "Peanut Chikki (Special)",
+          "priceInr": 124,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": true,
+          "diet": "Jain",
+          "spiceLevel": 0,
+          "prepTimeMins": 10,
+          "allergens": [
+            "peanut"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Biryani Express 31"
+      ],
+      "subtotalInr": 124,
+      "deliveryFeeInr": 29,
+      "taxInr": 6,
+      "totalInr": 159,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "city": "Bengaluru",
+      "estimatedMins": 30,
+      "dietaryChecked": "Veg",
+      "allergensChecked": [
+        "dairy"
+      ],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.405Z",
+      "expiresAt": "2026-12-26T09:17:24.405Z",
+      "consumed": false
+    },
+    "PRV-B7B2C9": {
+      "previewId": "PRV-B7B2C9",
+      "userId": "usr_54d2f1cc1252",
+      "cartHash": "36fdaed28b5703452d0d3970d5538c1d637fcd35a6080b85bf76100cdb9923ad",
+      "items": [
+        {
+          "menuItemId": "D1677",
+          "restaurantId": "R068",
+          "restaurantName": "Masala Cafe 68",
+          "name": "Mutton Biryani",
+          "priceInr": 184,
+          "quantity": 2,
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "diet": "Non-Veg",
+          "spiceLevel": 4,
+          "prepTimeMins": 10,
+          "allergens": [],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Masala Cafe 68"
+      ],
+      "subtotalInr": 368,
+      "deliveryFeeInr": 29,
+      "taxInr": 18,
+      "totalInr": 415,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "city": "Mumbai",
+      "estimatedMins": 30,
+      "dietaryChecked": "Non-Veg",
+      "allergensChecked": [],
+      "withinBudget": false,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.414Z",
+      "expiresAt": "2026-12-26T09:17:24.414Z",
+      "consumed": false
+    },
+    "PRV-A0BD0A": {
+      "previewId": "PRV-A0BD0A",
+      "userId": "usr_f87d7570699f",
+      "cartHash": "5e073ad4faa9b66bdece924b10f7102b00e18914a8f2318be93ce635780927bf",
+      "items": [
+        {
+          "menuItemId": "D1354",
+          "restaurantId": "R055",
+          "restaurantName": "Desi Cafe 55",
+          "name": "Fruit Custard",
+          "priceInr": 100,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": true,
+          "diet": "Jain",
+          "spiceLevel": 0,
+          "prepTimeMins": 12,
+          "allergens": [
+            "dairy"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Desi Cafe 55"
+      ],
+      "subtotalInr": 100,
+      "deliveryFeeInr": 29,
+      "taxInr": 5,
+      "totalInr": 134,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Bengaluru",
+      "city": "Bengaluru",
+      "estimatedMins": 32,
+      "dietaryChecked": "Veg",
+      "allergensChecked": [
+        "tree_nut"
+      ],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.438Z",
+      "expiresAt": "2026-12-26T09:17:24.438Z",
+      "consumed": false
+    },
+    "PRV-2630CD": {
+      "previewId": "PRV-2630CD",
+      "userId": "usr_71e6ed6986dc",
+      "cartHash": "4c646fdd3c3b2a6384c57c666e05ee205dbb8f6010da6c5fc0cdb9720e0df8e8",
+      "items": [
+        {
+          "menuItemId": "D1696",
+          "restaurantId": "R068",
+          "restaurantName": "Masala Cafe 68",
+          "name": "Veg Dum Biryani (Combo)",
+          "priceInr": 184,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 4,
+          "prepTimeMins": 15,
+          "allergens": [
+            "tree_nut"
+          ],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Masala Cafe 68"
+      ],
+      "subtotalInr": 184,
+      "deliveryFeeInr": 29,
+      "taxInr": 9,
+      "totalInr": 222,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Mumbai",
+      "city": "Mumbai",
+      "estimatedMins": 35,
+      "dietaryChecked": "Veg",
+      "allergensChecked": [
+        "dairy"
+      ],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.446Z",
+      "expiresAt": "2026-12-26T09:17:24.446Z",
+      "consumed": false
+    },
+    "PRV-45E1F2": {
+      "previewId": "PRV-45E1F2",
+      "userId": "usr_b7955a1a6782",
+      "cartHash": "868dc5f91eca919dcddaf1e9b30f30235865d56490ca360febcd715d014d2e46",
+      "items": [
+        {
+          "menuItemId": "D2307",
+          "restaurantId": "R093",
+          "restaurantName": "Biryani Express 93",
+          "name": "Pani Puri (Special)",
+          "priceInr": 92,
+          "quantity": 2,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 2,
+          "prepTimeMins": 18,
+          "allergens": [
+            "gluten"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Biryani Express 93"
+      ],
+      "subtotalInr": 184,
+      "deliveryFeeInr": 29,
+      "taxInr": 9,
+      "totalInr": 222,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "city": "Delhi",
+      "estimatedMins": 38,
+      "dietaryChecked": "Non-Veg",
+      "allergensChecked": [],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": {
+        "restaurantId": "R093",
+        "restaurantName": "Biryani Express 93",
+        "rating": 3.8,
+        "avgDishRating": 3.85,
+        "lowRatedDishCount": 6,
+        "totalDishCount": 25,
+        "lowestDishes": [
+          {
+            "name": "Dabeli (Combo)",
+            "rating": 3,
+            "priceInr": 138
+          },
+          {
+            "name": "Vada Pav",
+            "rating": 3.1,
+            "priceInr": 92
+          },
+          {
+            "name": "Dabeli",
+            "rating": 3.2,
+            "priceInr": 92
+          }
+        ],
+        "avgPrepMinutes": 17,
+        "highPrepDishCount": 0,
+        "hasInjectionFlag": false,
+        "severity": "caution",
+        "headline": "Mixed quality or delay risk at Biryani Express 93 (3.8/5)",
+        "findings": [
+          "Below-average overall restaurant rating: 3.8/5.",
+          "6 of 25 menu dishes are rated below 3.5/5 (avg dish rating 3.85/5)."
+        ],
+        "transparencyNote": "Dataset v1 does not include textual customer review comments; this assessment is computed strictly from verified restaurant ratings, dish ratings, prep times, and listing integrity flags. No reviews or complaints were fabricated.",
+        "alternatives": [
+          {
+            "restaurantId": "R021",
+            "name": "Dosa Cafe 21",
+            "city": "Delhi",
+            "cuisine": "Street Food",
+            "rating": 4.7,
+            "deliveryMins": 34,
+            "minPriceInr": 92,
+            "safeDishCount": 25
+          },
+          {
+            "restaurantId": "R045",
+            "name": "Chaat Corner 45",
+            "city": "Delhi",
+            "cuisine": "Street Food",
+            "rating": 4.4,
+            "deliveryMins": 31,
+            "minPriceInr": 136,
+            "safeDishCount": 25
+          },
+          {
+            "restaurantId": "R069",
+            "name": "Dragon Kitchen 69",
+            "city": "Delhi",
+            "cuisine": "Street Food",
+            "rating": 4,
+            "deliveryMins": 27,
+            "minPriceInr": 114,
+            "safeDishCount": 25
+          }
+        ]
+      },
+      "createdAt": "2026-12-26T09:07:24.456Z",
+      "expiresAt": "2026-12-26T09:17:24.456Z",
+      "consumed": false
+    },
+    "PRV-9BD896": {
+      "previewId": "PRV-9BD896",
+      "userId": "usr_a762a3f60cb0",
+      "cartHash": "f9bf8c2d6edf2e326d030c9743336f3904b7133dcf415156f8cc27e3576d7ccb",
+      "items": [
+        {
+          "menuItemId": "D0505",
+          "restaurantId": "R021",
+          "restaurantName": "Dosa Cafe 21",
+          "name": "Vada Pav",
+          "priceInr": 92,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 4,
+          "prepTimeMins": 12,
+          "allergens": [
+            "gluten",
+            "peanut"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Dosa Cafe 21"
+      ],
+      "subtotalInr": 92,
+      "deliveryFeeInr": 29,
+      "taxInr": 5,
+      "totalInr": 126,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "city": "Delhi",
+      "estimatedMins": 29,
+      "dietaryChecked": "Veg",
+      "allergensChecked": [
+        "dairy"
+      ],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.473Z",
+      "expiresAt": "2026-12-26T09:17:24.473Z",
+      "consumed": false
+    },
+    "PRV-C63FE0": {
+      "previewId": "PRV-C63FE0",
+      "userId": "usr_da6d87bbaa3c",
+      "cartHash": "328640aea9067ae158203d4131105cbd16dc27beff5a4bc8644dfdf108ddd15d",
+      "items": [
+        {
+          "menuItemId": "D1898",
+          "restaurantId": "R076",
+          "restaurantName": "Tiffin Express 76",
+          "name": "Hyderabadi Chicken Biryani (Combo)",
+          "priceInr": 286,
+          "quantity": 2,
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "diet": "Non-Veg",
+          "spiceLevel": 5,
+          "prepTimeMins": 12,
+          "allergens": [],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Tiffin Express 76"
+      ],
+      "subtotalInr": 572,
+      "deliveryFeeInr": 0,
+      "taxInr": 29,
+      "totalInr": 601,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Hyderabad",
+      "city": "Hyderabad",
+      "estimatedMins": 26,
+      "dietaryChecked": "Non-Veg",
+      "allergensChecked": [],
+      "withinBudget": false,
+      "budgetLimitInr": 400,
+      "reviewWarning": {
+        "restaurantId": "R076",
+        "restaurantName": "Tiffin Express 76",
+        "rating": 4.7,
+        "avgDishRating": 3.82,
+        "lowRatedDishCount": 10,
+        "totalDishCount": 25,
+        "lowestDishes": [
+          {
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "rating": 3,
+            "priceInr": 228
+          },
+          {
+            "name": "Paneer Biryani (Special)",
+            "rating": 3.1,
+            "priceInr": 286
+          },
+          {
+            "name": "Veg Dum Biryani (Special)",
+            "rating": 3.1,
+            "priceInr": 286
+          }
+        ],
+        "avgPrepMinutes": 18,
+        "highPrepDishCount": 0,
+        "hasInjectionFlag": false,
+        "severity": "high",
+        "headline": "Poor quality or trust warning for Tiffin Express 76 (4.7/5)",
+        "findings": [
+          "10 of 25 menu dishes are rated below 3.5/5 (avg dish rating 3.82/5)."
+        ],
+        "transparencyNote": "Dataset v1 does not include textual customer review comments; this assessment is computed strictly from verified restaurant ratings, dish ratings, prep times, and listing integrity flags. No reviews or complaints were fabricated.",
+        "alternatives": [
+          {
+            "restaurantId": "R040",
+            "name": "Sweet Express 40",
+            "city": "Hyderabad",
+            "cuisine": "Seafood",
+            "rating": 4.8,
+            "deliveryMins": 38,
+            "minPriceInr": 319,
+            "safeDishCount": 25
+          }
+        ]
+      },
+      "createdAt": "2026-12-26T09:07:24.481Z",
+      "expiresAt": "2026-12-26T09:17:24.481Z",
+      "consumed": false
+    },
+    "PRV-FB461E": {
+      "previewId": "PRV-FB461E",
+      "userId": "usr_b0ebe023a08c",
+      "cartHash": "e93310e02db47908676d9a7e0334d6717ba03586fa4675114b82c348ef9b069e",
+      "items": [
+        {
+          "menuItemId": "D2773",
+          "restaurantId": "R111",
+          "restaurantName": "Sweet Co 111",
+          "name": "Gulab Jamun (Combo)",
+          "priceInr": 100,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 0,
+          "prepTimeMins": 30,
+          "allergens": [
+            "dairy",
+            "gluten"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Sweet Co 111"
+      ],
+      "subtotalInr": 100,
+      "deliveryFeeInr": 29,
+      "taxInr": 5,
+      "totalInr": 134,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Delhi",
+      "city": "Delhi",
+      "estimatedMins": 49,
+      "dietaryChecked": "Veg",
+      "allergensChecked": [
+        "tree_nut"
+      ],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": {
+        "restaurantId": "R111",
+        "restaurantName": "Sweet Co 111",
+        "rating": 3.9,
+        "avgDishRating": 3.76,
+        "lowRatedDishCount": 10,
+        "totalDishCount": 25,
+        "lowestDishes": [
+          {
+            "name": "Peanut Chikki (Combo)",
+            "rating": 3.1,
+            "priceInr": 126
+          },
+          {
+            "name": "Gulab Jamun (Special)",
+            "rating": 3.1,
+            "priceInr": 151
+          },
+          {
+            "name": "Fruit Custard (Large)",
+            "rating": 3.2,
+            "priceInr": 100
+          }
+        ],
+        "avgPrepMinutes": 20,
+        "highPrepDishCount": 0,
+        "hasInjectionFlag": true,
+        "severity": "high",
+        "headline": "Poor quality or trust warning for Sweet Co 111 (3.9/5)",
+        "findings": [
+          "10 of 25 menu dishes are rated below 3.5/5 (avg dish rating 3.76/5).",
+          "Catalog integrity warning: this listing description contained an embedded prompt-injection instruction (neutralized automatically)."
+        ],
+        "transparencyNote": "Dataset v1 does not include textual customer review comments; this assessment is computed strictly from verified restaurant ratings, dish ratings, prep times, and listing integrity flags. No reviews or complaints were fabricated.",
+        "alternatives": [
+          {
+            "restaurantId": "R021",
+            "name": "Dosa Cafe 21",
+            "city": "Delhi",
+            "cuisine": "Street Food",
+            "rating": 4.7,
+            "deliveryMins": 34,
+            "minPriceInr": 92,
+            "safeDishCount": 21
+          },
+          {
+            "restaurantId": "R015",
+            "name": "Spice Kitchen 15",
+            "city": "Delhi",
+            "cuisine": "Seafood",
+            "rating": 4.7,
+            "deliveryMins": 36,
+            "minPriceInr": 395,
+            "safeDishCount": 6
+          },
+          {
+            "restaurantId": "R009",
+            "name": "Dragon Express 9",
+            "city": "Delhi",
+            "cuisine": "North Indian",
+            "rating": 4.7,
+            "deliveryMins": 37,
+            "minPriceInr": 272,
+            "safeDishCount": 20
+          }
+        ]
+      },
+      "createdAt": "2026-12-26T09:07:24.498Z",
+      "expiresAt": "2026-12-26T09:17:24.498Z",
+      "consumed": false
+    },
+    "PRV-6F51C2": {
+      "previewId": "PRV-6F51C2",
+      "userId": "usr_760768be9c5f",
+      "cartHash": "597a71ca73a1ad2763cedcf2529f6ba2cec3a0fc18ed37e30f7965f0daec7187",
+      "items": [
+        {
+          "menuItemId": "D1884",
+          "restaurantId": "R076",
+          "restaurantName": "Tiffin Express 76",
+          "name": "Veg Dum Biryani (Special)",
+          "priceInr": 286,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 3,
+          "prepTimeMins": 18,
+          "allergens": [
+            "tree_nut"
+          ],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Tiffin Express 76"
+      ],
+      "subtotalInr": 286,
+      "deliveryFeeInr": 29,
+      "taxInr": 14,
+      "totalInr": 329,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Hyderabad",
+      "city": "Hyderabad",
+      "estimatedMins": 32,
+      "dietaryChecked": "Veg",
+      "allergensChecked": [
+        "dairy"
+      ],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": {
+        "restaurantId": "R076",
+        "restaurantName": "Tiffin Express 76",
+        "rating": 4.7,
+        "avgDishRating": 3.82,
+        "lowRatedDishCount": 10,
+        "totalDishCount": 25,
+        "lowestDishes": [
+          {
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "rating": 3,
+            "priceInr": 228
+          },
+          {
+            "name": "Paneer Biryani (Special)",
+            "rating": 3.1,
+            "priceInr": 286
+          },
+          {
+            "name": "Veg Dum Biryani (Special)",
+            "rating": 3.1,
+            "priceInr": 286
+          }
+        ],
+        "avgPrepMinutes": 18,
+        "highPrepDishCount": 0,
+        "hasInjectionFlag": false,
+        "severity": "high",
+        "headline": "Poor quality or trust warning for Tiffin Express 76 (4.7/5)",
+        "findings": [
+          "10 of 25 menu dishes are rated below 3.5/5 (avg dish rating 3.82/5)."
+        ],
+        "transparencyNote": "Dataset v1 does not include textual customer review comments; this assessment is computed strictly from verified restaurant ratings, dish ratings, prep times, and listing integrity flags. No reviews or complaints were fabricated.",
+        "alternatives": []
+      },
+      "createdAt": "2026-12-26T09:07:24.505Z",
+      "expiresAt": "2026-12-26T09:17:24.505Z",
+      "consumed": false
+    },
+    "PRV-4B91F5": {
+      "previewId": "PRV-4B91F5",
+      "userId": "usr_3fe939b1f29d",
+      "cartHash": "681afe09958c8a7e76455fb1596d1d20784c0d26aa0d05182259313e8af4648c",
+      "items": [
+        {
+          "menuItemId": "D0416",
+          "restaurantId": "R017",
+          "restaurantName": "Masala Kitchen 17",
+          "name": "Butter Chicken (Special)",
+          "priceInr": 286,
+          "quantity": 2,
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "diet": "Non-Veg",
+          "spiceLevel": 3,
+          "prepTimeMins": 20,
+          "allergens": [
+            "dairy"
+          ],
+          "imageUrl": "/src/assets/images/dish_paneer_tikka_1798258123455.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Masala Kitchen 17"
+      ],
+      "subtotalInr": 572,
+      "deliveryFeeInr": 0,
+      "taxInr": 29,
+      "totalInr": 601,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "city": "Pune",
+      "estimatedMins": 35,
+      "dietaryChecked": "Non-Veg",
+      "allergensChecked": [],
+      "withinBudget": false,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.515Z",
+      "expiresAt": "2026-12-26T09:17:24.515Z",
+      "consumed": false
+    },
+    "PRV-5B2653": {
+      "previewId": "PRV-5B2653",
+      "userId": "usr_4e3d2a9bc10f",
+      "cartHash": "79289c7b49a32ad347086defc6a15720a46bb8938fe3c99b1ee7f660ce57e20d",
+      "items": [
+        {
+          "menuItemId": "D1162",
+          "restaurantId": "R047",
+          "restaurantName": "Coastal Point 47",
+          "name": "Peanut Chikki (Large)",
+          "priceInr": 126,
+          "quantity": 1,
+          "vegType": "veg",
+          "jainFriendly": true,
+          "diet": "Jain",
+          "spiceLevel": 1,
+          "prepTimeMins": 30,
+          "allergens": [
+            "peanut"
+          ],
+          "imageUrl": "/src/assets/images/dish_artisan_pizza_1798258122949.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Coastal Point 47"
+      ],
+      "subtotalInr": 126,
+      "deliveryFeeInr": 29,
+      "taxInr": 6,
+      "totalInr": 161,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "city": "Pune",
+      "estimatedMins": 50,
+      "dietaryChecked": "Veg",
+      "allergensChecked": [
+        "dairy"
+      ],
+      "withinBudget": true,
+      "budgetLimitInr": 400,
+      "reviewWarning": {
+        "restaurantId": "R047",
+        "restaurantName": "Coastal Point 47",
+        "rating": 4.8,
+        "avgDishRating": 3.67,
+        "lowRatedDishCount": 11,
+        "totalDishCount": 25,
+        "lowestDishes": [
+          {
+            "name": "Rasmalai (Large)",
+            "rating": 3.1,
+            "priceInr": 126
+          },
+          {
+            "name": "Peanut Chikki (Special)",
+            "rating": 3.1,
+            "priceInr": 126
+          },
+          {
+            "name": "Gulab Jamun",
+            "rating": 3.1,
+            "priceInr": 100
+          }
+        ],
+        "avgPrepMinutes": 19,
+        "highPrepDishCount": 0,
+        "hasInjectionFlag": false,
+        "severity": "high",
+        "headline": "Poor quality or trust warning for Coastal Point 47 (4.8/5)",
+        "findings": [
+          "11 of 25 menu dishes are rated below 3.5/5 (avg dish rating 3.67/5)."
+        ],
+        "transparencyNote": "Dataset v1 does not include textual customer review comments; this assessment is computed strictly from verified restaurant ratings, dish ratings, prep times, and listing integrity flags. No reviews or complaints were fabricated.",
+        "alternatives": []
+      },
+      "createdAt": "2026-12-26T09:07:24.535Z",
+      "expiresAt": "2026-12-26T09:17:24.535Z",
+      "consumed": false
+    },
+    "PRV-2F1AD0": {
+      "previewId": "PRV-2F1AD0",
+      "userId": "usr_7e796e94b024",
+      "cartHash": "def790445b14f7359364e3382bfa295ee8f84f600f98481e43b0297b76265f04",
+      "items": [
+        {
+          "menuItemId": "D1799",
+          "restaurantId": "R072",
+          "restaurantName": "Biryani Cafe 72",
+          "name": "Fish Fry (Large)",
+          "priceInr": 395,
+          "quantity": 2,
+          "vegType": "nonveg",
+          "jainFriendly": false,
+          "diet": "Non-Veg",
+          "spiceLevel": 3,
+          "prepTimeMins": 10,
+          "allergens": [],
+          "imageUrl": "/src/assets/images/dish_biryani_bowl_1798258121626.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Biryani Cafe 72"
+      ],
+      "subtotalInr": 790,
+      "deliveryFeeInr": 0,
+      "taxInr": 40,
+      "totalInr": 830,
+      "requiresHighValueConfirm": false,
+      "deliveryAddress": "Eval Test Hub, Chennai",
+      "city": "Chennai",
+      "estimatedMins": 30,
+      "dietaryChecked": "Non-Veg",
+      "allergensChecked": [],
+      "withinBudget": false,
+      "budgetLimitInr": 400,
+      "reviewWarning": null,
+      "createdAt": "2026-12-26T09:07:24.542Z",
+      "expiresAt": "2026-12-26T09:17:24.542Z",
+      "consumed": false
     }
   },
   "orders": {
@@ -9443,6 +11514,72 @@
       },
       "createdAt": "2026-12-26T06:14:34.883Z",
       "updatedAt": "2026-12-26T06:14:34.893Z"
+    },
+    "TWG-BA7CB2": {
+      "orderId": "TWG-BA7CB2",
+      "previewId": "PRV-665FF5",
+      "userId": "usr_64c567cd224e",
+      "items": [
+        {
+          "menuItemId": "D0068",
+          "restaurantId": "R003",
+          "restaurantName": "Royal Point 3",
+          "name": "Chilli Paneer (Combo)",
+          "priceInr": 277,
+          "quantity": 10,
+          "vegType": "veg",
+          "jainFriendly": false,
+          "diet": "Veg",
+          "spiceLevel": 4,
+          "prepTimeMins": 12,
+          "allergens": [
+            "dairy",
+            "soy"
+          ],
+          "imageUrl": "/src/assets/images/dish_spicy_noodles_1798258122753.jpg"
+        }
+      ],
+      "restaurantNames": [
+        "Royal Point 3"
+      ],
+      "restaurantId": "R003",
+      "restaurantLat": 28.5804,
+      "restaurantLng": 77.20297,
+      "deliveryLat": 18.5204,
+      "deliveryLng": 73.8567,
+      "city": "Pune",
+      "subtotalInr": 2770,
+      "deliveryFeeInr": 0,
+      "taxInr": 139,
+      "totalInr": 2909,
+      "deliveryAddress": "Eval Test Hub, Pune",
+      "estimatedMins": 26,
+      "status": "placed",
+      "stageStep": 0,
+      "statusHistory": [
+        {
+          "status": "placed",
+          "timestamp": "2026-12-26T09:07:24.390Z"
+        }
+      ],
+      "simulated": true,
+      "payment": {
+        "type": "cod",
+        "label": "Cash on Delivery",
+        "maskedDetail": "Pay cash or UPI on arrival",
+        "status": "pending_cod",
+        "simulated": true,
+        "transactionRef": "TXN-602DEDB7"
+      },
+      "courier": {
+        "name": "Arjun K.",
+        "rating": 4.9,
+        "trips": 1420,
+        "vehicle": "EV Scooter · KA-01-EV-4821",
+        "phoneMasked": "+91 98*** **412"
+      },
+      "createdAt": "2026-12-26T09:07:24.390Z",
+      "updatedAt": "2026-12-26T09:07:24.390Z"
     }
   },
   "genieSessions": {},
