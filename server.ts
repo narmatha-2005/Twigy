@@ -19,12 +19,15 @@ import {
   verifyPassword,
 } from './server/auth';
 import {
+  addPaymentMethodForUser,
   advanceOrderStageForUser,
   cancelUserOrder,
   clearGenieSession,
+  confirmOrderDeliveryForUser,
   consumePasswordReset,
   createPasswordReset,
   createUser,
+  deletePaymentMethodForUser,
   getCart,
   getGenieSession,
   getOrderById,
@@ -32,10 +35,12 @@ import {
   getUserById,
   listActiveOrderIdsForUser,
   listOrdersForUser,
+  listPaymentMethodsForUser,
   sanitizeAllergens,
   sanitizeCity,
   sanitizeDiet,
   sanitizeLanguage,
+  setDefaultPaymentMethodForUser,
   updateUserProfile,
 } from './server/store';
 import { getDatasetStats, OFFICIAL_INTENTS } from './server/catalog';
@@ -387,6 +392,7 @@ app.post('/api/orders/place', requireAuth, (req, res) => {
     preview_id: req.body?.previewId ?? req.body?.preview_id,
     confirmation: req.body?.confirmation,
     confirm_high_value: req.body?.confirmHighValue ?? req.body?.confirm_high_value,
+    payment: req.body?.payment,
   }, user);
   if (!result.ok) {
     res.status(400).json({ error: result.error, guardrailViolation: Boolean(result.guardrailViolation), reasons: result.reasons ?? [] });
@@ -477,6 +483,80 @@ app.post('/api/orders/:orderId/advance', requireAuth, (req, res) => {
     return;
   }
   res.json({ order: updated });
+});
+
+// Explicit user confirmation of order receipt (marks delivered & settles COD)
+app.post('/api/orders/:orderId/confirm-delivery', requireAuth, (req, res) => {
+  const { user } = req as AuthedRequest;
+  const updated = confirmOrderDeliveryForUser(req.params.orderId, user.id);
+  if (!updated) {
+    res.status(404).json({ error: 'Active order not found.' });
+    return;
+  }
+  res.json({ order: updated });
+});
+
+// --- Saved Payment Methods (Simulated/Masked — never stores raw PAN or CVV) ---
+app.get('/api/payments/methods', requireAuth, (req, res) => {
+  const { user } = req as AuthedRequest;
+  res.json({ methods: listPaymentMethodsForUser(user.id), simulated: true });
+});
+
+app.post('/api/payments/methods', requireAuth, (req, res) => {
+  const { user } = req as AuthedRequest;
+  const rawType = typeof req.body?.type === 'string' ? req.body.type.trim() : '';
+  if (!['upi', 'card', 'netbanking', 'wallet'].includes(rawType)) {
+    res.status(400).json({ error: 'Unsupported payment method type.' });
+    return;
+  }
+  // Never accept raw full card numbers or CVV fields
+  if (typeof req.body?.cardNumber === 'string' && req.body.cardNumber.replace(/\D/g, '').length > 4) {
+    res.status(400).json({ error: 'Send only the masked last 4 digits of a card (never a full card number).' });
+    return;
+  }
+  const result = addPaymentMethodForUser(user.id, {
+    type: rawType as 'upi' | 'card' | 'netbanking' | 'wallet',
+    label: typeof req.body?.label === 'string' ? req.body.label : undefined,
+    upiId: typeof req.body?.upiId === 'string' ? req.body.upiId : undefined,
+    cardBrand: typeof req.body?.cardBrand === 'string' ? req.body.cardBrand : undefined,
+    cardLast4: typeof req.body?.cardLast4 === 'string' ? req.body.cardLast4 : undefined,
+    cardHolder: typeof req.body?.cardHolder === 'string' ? req.body.cardHolder : undefined,
+    cardExpiry: typeof req.body?.cardExpiry === 'string' ? req.body.cardExpiry : undefined,
+    bankName: typeof req.body?.bankName === 'string' ? req.body.bankName : undefined,
+    walletProvider: typeof req.body?.walletProvider === 'string' ? req.body.walletProvider : undefined,
+    isDefault: Boolean(req.body?.isDefault),
+  });
+  if (!result.ok) {
+    res.status(400).json({ error: result.error });
+    return;
+  }
+  res.status(201).json({
+    method: result.method,
+    methods: listPaymentMethodsForUser(user.id),
+  });
+});
+
+app.put('/api/payments/methods/:methodId/default', requireAuth, (req, res) => {
+  const { user } = req as AuthedRequest;
+  const updated = setDefaultPaymentMethodForUser(user.id, req.params.methodId);
+  if (!updated) {
+    res.status(404).json({ error: 'Payment method not found.' });
+    return;
+  }
+  res.json({
+    method: updated,
+    methods: listPaymentMethodsForUser(user.id),
+  });
+});
+
+app.delete('/api/payments/methods/:methodId', requireAuth, (req, res) => {
+  const { user } = req as AuthedRequest;
+  const deleted = deletePaymentMethodForUser(user.id, req.params.methodId);
+  if (!deleted) {
+    res.status(404).json({ error: 'Payment method not found.' });
+    return;
+  }
+  res.json({ methods: listPaymentMethodsForUser(user.id) });
 });
 
 // --- M3: MCP Server (8 Required Tools + JSON-RPC 2.0) ---

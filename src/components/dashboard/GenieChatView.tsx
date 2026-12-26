@@ -17,11 +17,14 @@ import {
   LANGUAGE_LABELS,
   Order,
   OrderPreview,
+  PaymentSelectionInput,
   PreferredLanguage,
   ReviewAlternative,
+  SavedPaymentMethod,
   UserProfile,
 } from '../../types';
 import { LiveOrderTrackerCard } from './LiveOrderTrackerCard';
+import { PaymentMethodSelector } from './PaymentMethodSelector';
 import { ReviewWarningCard } from './ReviewWarningCard';
 
 const GENIE_AVATAR = '/src/assets/images/genie_mascot_login_1798258120965.jpg';
@@ -34,12 +37,18 @@ interface GenieChatViewProps {
   onToggleSound: () => void;
   messages: GenieMessage[];
   liveOrders: Order[];
+  savedPaymentMethods: SavedPaymentMethod[];
   sseConnected: boolean;
   sending: boolean;
   onSendMessage: (text: string) => Promise<void>;
   onClearHistory: () => Promise<void>;
-  onConfirmPreviewYes: (preview: OrderPreview, confirmHighValue?: boolean) => Promise<void>;
+  onConfirmPreviewYes: (
+    preview: OrderPreview,
+    confirmHighValue?: boolean,
+    payment?: PaymentSelectionInput
+  ) => Promise<void>;
   onAdvanceOrder: (orderId: string) => Promise<void>;
+  onConfirmDelivery: (orderId: string) => Promise<void>;
   onCancelOrder: (orderId: string) => Promise<void>;
 }
 
@@ -51,18 +60,21 @@ export function GenieChatView({
   onToggleSound,
   messages,
   liveOrders,
+  savedPaymentMethods,
   sseConnected,
   sending,
   onSendMessage,
   onClearHistory,
   onConfirmPreviewYes,
   onAdvanceOrder,
+  onConfirmDelivery,
   onCancelOrder,
 }: GenieChatViewProps) {
   const [input, setInput] = useState('');
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
   const [highValueAcks, setHighValueAcks] = useState<Record<string, boolean>>({});
   const [riskAcks, setRiskAcks] = useState<Record<string, boolean>>({});
+  const [paymentByPreview, setPaymentByPreview] = useState<Record<string, PaymentSelectionInput>>({});
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -281,6 +293,24 @@ export function GenieChatView({
                       Delivering to: {preview.deliveryAddress}
                     </p>
 
+                    <PaymentMethodSelector
+                      savedMethods={savedPaymentMethods}
+                      value={
+                        paymentByPreview[preview.previewId] ??
+                        (() => {
+                          const def = savedPaymentMethods.find((p) => p.isDefault) ?? savedPaymentMethods[0];
+                          return def ? { methodId: def.id, type: def.type } : { type: 'upi' };
+                        })()
+                      }
+                      onChange={(next) =>
+                        setPaymentByPreview((prev) => ({
+                          ...prev,
+                          [preview.previewId]: next,
+                        }))
+                      }
+                      compact
+                    />
+
                     {requiresHighRiskAck && (
                       <label className="flex items-start gap-2 rounded-lg bg-rose-500/10 border border-rose-500/35 p-2.5 text-[11px] text-rose-200 cursor-pointer">
                         <input
@@ -329,9 +359,14 @@ export function GenieChatView({
                       onClick={async () => {
                         setConfirmingId(preview.previewId);
                         try {
+                          const def = savedPaymentMethods.find((p) => p.isDefault) ?? savedPaymentMethods[0];
+                          const chosenPayment =
+                            paymentByPreview[preview.previewId] ??
+                            (def ? { methodId: def.id, type: def.type } : { type: 'upi' });
                           await onConfirmPreviewYes(
                             preview,
-                            Boolean(highValueAcks[preview.previewId])
+                            Boolean(highValueAcks[preview.previewId]),
+                            chosenPayment
                           );
                         } finally {
                           setConfirmingId(null);
@@ -362,6 +397,7 @@ export function GenieChatView({
                     compact
                     sseConnected={sseConnected}
                     onAdvanceOrder={onAdvanceOrder}
+                    onConfirmDelivery={onConfirmDelivery}
                     onCancelOrder={onCancelOrder}
                   />
                 </div>

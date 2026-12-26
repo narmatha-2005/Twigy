@@ -10,7 +10,13 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { CartState, OrderPreview } from '../../types';
+import {
+  CartState,
+  OrderPreview,
+  PaymentSelectionInput,
+  SavedPaymentMethod,
+} from '../../types';
+import { PaymentMethodSelector } from './PaymentMethodSelector';
 import { ReviewWarningCard } from './ReviewWarningCard';
 
 interface CartDrawerProps {
@@ -18,9 +24,15 @@ interface CartDrawerProps {
   onClose: () => void;
   cart: CartState;
   preview: OrderPreview | null;
+  savedPaymentMethods: SavedPaymentMethod[];
   onUpdateQty: (menuItemId: string, quantity: number) => Promise<void>;
   onGeneratePreview: () => Promise<void>;
-  onPlaceOrder: (previewId: string, confirmation: string, confirmHighValue?: boolean) => Promise<void>;
+  onPlaceOrder: (
+    previewId: string,
+    confirmation: string,
+    confirmHighValue?: boolean,
+    payment?: PaymentSelectionInput
+  ) => Promise<void>;
 }
 
 export function CartDrawer({
@@ -28,6 +40,7 @@ export function CartDrawer({
   onClose,
   cart,
   preview,
+  savedPaymentMethods,
   onUpdateQty,
   onGeneratePreview,
   onPlaceOrder,
@@ -35,6 +48,10 @@ export function CartDrawer({
   const [confirmText, setConfirmText] = useState('');
   const [highValueAck, setHighValueAck] = useState(false);
   const [riskAck, setRiskAck] = useState(false);
+  const [paymentSelection, setPaymentSelection] = useState<PaymentSelectionInput>(() => {
+    const def = savedPaymentMethods.find((p) => p.isDefault) ?? savedPaymentMethods[0];
+    return def ? { methodId: def.id, type: def.type } : { type: 'upi' };
+  });
   const [busy, setBusy] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
 
@@ -71,7 +88,7 @@ export function CartDrawer({
     }
     setBusy(true);
     try {
-      await onPlaceOrder(preview.previewId, confirmText.trim(), highValueAck);
+      await onPlaceOrder(preview.previewId, confirmText.trim(), highValueAck, paymentSelection);
       setConfirmText('');
       setHighValueAck(false);
       setRiskAck(false);
@@ -207,6 +224,12 @@ export function CartDrawer({
                     <p className="text-xs text-white/60">
                       Delivering to: <span className="text-white/85">{preview.deliveryAddress}</span>
                     </p>
+                    <PaymentMethodSelector
+                      savedMethods={savedPaymentMethods}
+                      value={paymentSelection}
+                      onChange={setPaymentSelection}
+                      compact
+                    />
                     <div className="space-y-2.5 pt-1">
                       <label htmlFor="confirm-yes-input" className="block text-xs font-semibold text-white">
                         Type <span className="font-mono text-[#ff9b42]">YES</span> to place this order

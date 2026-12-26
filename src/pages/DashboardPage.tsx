@@ -16,14 +16,17 @@ import { ProfileView } from '../components/dashboard/ProfileView';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest, subscribeOrderStream } from '../services/api';
 import {
+  CardBrand,
   CartState,
   DatasetStats,
   GenieMessage,
   Order,
   OrderPreview,
+  PaymentSelectionInput,
   PreferredLanguage,
   Restaurant,
   ReviewAnalysis,
+  SavedPaymentMethod,
 } from '../types';
 import { playStatusChime, playWarningChime } from '../utils/alertSound';
 
@@ -61,6 +64,7 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
   const [cartPreview, setCartPreview] = useState<OrderPreview | null>(null);
   const [genieMessages, setGenieMessages] = useState<GenieMessage[]>([]);
   const [genieSending, setGenieSending] = useState(false);
+  const [paymentMethods, setPaymentMethods] = useState<SavedPaymentMethod[]>([]);
   const [language, setLanguage] = useState<PreferredLanguage>(user?.preferredLanguage ?? 'auto');
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [sseConnected, setSseConnected] = useState(false);
@@ -92,17 +96,19 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
 
   const refreshData = useCallback(async () => {
     try {
-      const [restRes, cartRes, ordersRes, histRes] = await Promise.all([
+      const [restRes, cartRes, ordersRes, histRes, pmRes] = await Promise.all([
         apiRequest<{ restaurants: Restaurant[]; stats: DatasetStats }>('/api/restaurants'),
         apiRequest<CartState>('/api/cart'),
         apiRequest<{ orders: Order[] }>('/api/orders'),
         apiRequest<{ messages: GenieMessage[] }>('/api/genie/history'),
+        apiRequest<{ methods: SavedPaymentMethod[] }>('/api/payments/methods'),
       ]);
       setRestaurants(restRes.restaurants);
       setDatasetStats(restRes.stats);
       setCart(cartRes);
       setOrders(ordersRes.orders);
       setGenieMessages(histRes.messages);
+      setPaymentMethods(pmRes.methods);
     } catch {
       // Keep UI responsive
     }
@@ -195,11 +201,12 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
     previewId: string,
     confirmation: string,
     confirmHighValue = false,
-    stayInChat = false
+    stayInChat = false,
+    payment?: PaymentSelectionInput
   ): Promise<Order> => {
     const res = await apiRequest<{ order: Order }>('/api/orders/place', {
       method: 'POST',
-      body: JSON.stringify({ previewId, confirmation, confirmHighValue }),
+      body: JSON.stringify({ previewId, confirmation, confirmHighValue, payment }),
     });
     setCartPreview(null);
     setCartOpen(false);
@@ -287,6 +294,65 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
       setOrders((prev) => prev.map((o) => (o.orderId === orderId ? res.order : o)));
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'Unable to advance order.');
+    }
+  };
+
+  const handleConfirmDelivery = async (orderId: string) => {
+    try {
+      const res = await apiRequest<{ order: Order }>(`/api/orders/${orderId}/confirm-delivery`, {
+        method: 'POST',
+      });
+      setOrders((prev) => prev.map((o) => (o.orderId === orderId ? res.order : o)));
+      showToast('success', `Order ${orderId} marked as delivered!`);
+      if (soundEnabledRef.current) playStatusChime();
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : 'Unable to confirm delivery.');
+    }
+  };
+
+  const handleAddPaymentMethod = async (payload: {
+    type: 'upi' | 'card' | 'netbanking' | 'wallet';
+    label?: string;
+    upiId?: string;
+    cardBrand?: CardBrand;
+    cardLast4?: string;
+    cardHolder?: string;
+    cardExpiry?: string;
+    bankName?: string;
+    walletProvider?: string;
+    isDefault?: boolean;
+  }) => {
+    const res = await apiRequest<{ methods: SavedPaymentMethod[] }>('/api/payments/methods', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    setPaymentMethods(res.methods);
+    showToast('success', 'Payment method saved safely.');
+  };
+
+  const handleSetDefaultPaymentMethod = async (methodId: string) => {
+    try {
+      const res = await apiRequest<{ methods: SavedPaymentMethod[] }>(
+        `/api/payments/methods/${methodId}/default`,
+        { method: 'PUT' }
+      );
+      setPaymentMethods(res.methods);
+      showToast('success', 'Default payment method updated.');
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : 'Unable to update default method.');
+    }
+  };
+
+  const handleDeletePaymentMethod = async (methodId: string) => {
+    try {
+      const res = await apiRequest<{ methods: SavedPaymentMethod[] }>(
+        `/api/payments/methods/${methodId}`,
+        { method: 'DELETE' }
+      );
+      setPaymentMethods(res.methods);
+      showToast('success', 'Payment method removed.');
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : 'Unable to remove payment method.');
     }
   };
 
@@ -378,12 +444,13 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
             onToggleSound={() => setSoundEnabled((prev) => !prev)}
             messages={genieMessages}
             liveOrders={orders}
+            savedPaymentMethods={paymentMethods}
             sseConnected={sseConnected}
             sending={genieSending}
             onSendMessage={handleGenieSend}
             onClearHistory={handleClearGenie}
-            onConfirmPreviewYes={async (preview, confirmHighValue) => {
-              const placed = await handlePlaceOrder(preview.previewId, 'YES', confirmHighValue, true);
+            onConfirmPreviewYes={async (preview, confirmHighValue, payment) => {
+              const placed = await handlePlaceOrder(preview.previewId, 'YES', confirmHighValue, true, payment);
               setGenieMessages((prev) => [
                 ...prev,
                 {
@@ -396,6 +463,7 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
               ]);
             }}
             onAdvanceOrder={handleAdvanceOrder}
+            onConfirmDelivery={handleConfirmDelivery}
             onCancelOrder={handleCancelOrder}
           />
         )}
@@ -419,12 +487,20 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
             onSelectOrder={setSelectedOrderId}
             onCancelOrder={handleCancelOrder}
             onAdvanceOrder={handleAdvanceOrder}
+            onConfirmDelivery={handleConfirmDelivery}
             onGoGenie={() => setActiveTab('genie')}
           />
         )}
 
         {activeTab === 'profile' && (
-          <ProfileView onToast={showToast} isFirstRun={!user.profileCompleted} />
+          <ProfileView
+            onToast={showToast}
+            isFirstRun={!user.profileCompleted}
+            paymentMethods={paymentMethods}
+            onAddPaymentMethod={handleAddPaymentMethod}
+            onSetDefaultPaymentMethod={handleSetDefaultPaymentMethod}
+            onDeletePaymentMethod={handleDeletePaymentMethod}
+          />
         )}
       </main>
 
@@ -434,10 +510,11 @@ export function DashboardPage({ initialTab = 'genie' }: { initialTab?: TabKey })
         onClose={() => setCartOpen(false)}
         cart={cart}
         preview={cartPreview}
+        savedPaymentMethods={paymentMethods}
         onUpdateQty={(id, qty) => handleAddOrSetItem(id, qty, 'set')}
         onGeneratePreview={handleGeneratePreview}
-        onPlaceOrder={async (previewId, confirmation, confirmHighValue) => {
-          await handlePlaceOrder(previewId, confirmation, confirmHighValue, false);
+        onPlaceOrder={async (previewId, confirmation, confirmHighValue, payment) => {
+          await handlePlaceOrder(previewId, confirmation, confirmHighValue, false, payment);
         }}
       />
 

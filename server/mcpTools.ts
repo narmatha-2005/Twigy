@@ -845,7 +845,18 @@ export function executeMcpTool(
         }
       }
 
-      const order = createOrderFromPreview(preview);
+      const paymentArg = args.payment && typeof args.payment === 'object'
+        ? (args.payment as Record<string, unknown>)
+        : undefined;
+      const order = createOrderFromPreview(preview, paymentArg ? {
+        methodId: typeof paymentArg.methodId === 'string' ? paymentArg.methodId : undefined,
+        type: typeof paymentArg.type === 'string' ? (paymentArg.type as 'upi' | 'card' | 'netbanking' | 'wallet' | 'cod') : undefined,
+        upiId: typeof paymentArg.upiId === 'string' ? paymentArg.upiId : undefined,
+        cardBrand: typeof paymentArg.cardBrand === 'string' ? (paymentArg.cardBrand as 'Visa' | 'Mastercard' | 'RuPay' | 'Amex' | 'Other') : undefined,
+        cardLast4: typeof paymentArg.cardLast4 === 'string' ? paymentArg.cardLast4 : undefined,
+        bankName: typeof paymentArg.bankName === 'string' ? paymentArg.bankName : undefined,
+        walletProvider: typeof paymentArg.walletProvider === 'string' ? paymentArg.walletProvider : undefined,
+      } : undefined);
       return {
         ok: true,
         tool: toolName,
@@ -856,6 +867,7 @@ export function executeMcpTool(
           estimated_mins: order.estimatedMins,
           total_inr: order.totalInr,
           delivery_address: order.deliveryAddress,
+          payment: order.payment,
           courier: order.courier,
           items: order.items,
         },

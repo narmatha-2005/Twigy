@@ -9,6 +9,7 @@ interface OrdersViewProps {
   onSelectOrder: (orderId: string) => void;
   onCancelOrder: (orderId: string) => Promise<void>;
   onAdvanceOrder: (orderId: string) => Promise<void>;
+  onConfirmDelivery: (orderId: string) => Promise<void>;
   onGoGenie: () => void;
 }
 
@@ -19,6 +20,7 @@ export function OrdersView({
   onSelectOrder,
   onCancelOrder,
   onAdvanceOrder,
+  onConfirmDelivery,
   onGoGenie,
 }: OrdersViewProps) {
   const activeOrder = orders.find((o) => o.orderId === selectedOrderId) ?? orders[0] ?? null;
@@ -45,7 +47,7 @@ export function OrdersView({
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-5">
       <aside className="space-y-3">
         <h2 className="font-display text-lg font-bold text-white">Your Orders</h2>
         <div className="space-y-2.5">
@@ -95,6 +97,7 @@ export function OrdersView({
           order={activeOrder}
           sseConnected={sseConnected}
           onAdvanceOrder={onAdvanceOrder}
+          onConfirmDelivery={onConfirmDelivery}
           onCancelOrder={onCancelOrder}
         />
       </section>

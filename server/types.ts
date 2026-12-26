@@ -273,6 +273,37 @@ export interface OrderCourier {
   phoneMasked: string;
 }
 
+export type PaymentMethodType = 'upi' | 'card' | 'netbanking' | 'wallet' | 'cod';
+export type PaymentStatus = 'paid' | 'pending_cod';
+export type CardBrand = 'Visa' | 'Mastercard' | 'RuPay' | 'Amex' | 'Other';
+
+export interface SavedPaymentMethod {
+  id: string;
+  userId: string;
+  type: Exclude<PaymentMethodType, 'cod'>;
+  label: string;
+  upiId?: string;
+  cardBrand?: CardBrand;
+  cardLast4?: string;
+  cardHolder?: string;
+  cardExpiry?: string;
+  bankName?: string;
+  walletProvider?: string;
+  isDefault: boolean;
+  createdAt: string;
+}
+
+export interface OrderPaymentInfo {
+  methodId?: string;
+  type: PaymentMethodType;
+  label: string;
+  maskedDetail: string;
+  status: PaymentStatus;
+  simulated: true;
+  transactionRef: string;
+  paidAt?: string;
+}
+
 export interface Order {
   orderId: string;
   previewId: string;
@@ -295,6 +326,7 @@ export interface Order {
   stageStep: number;
   statusHistory?: OrderStatusEvent[];
   simulated?: boolean;
+  payment?: OrderPaymentInfo;
   courier: OrderCourier;
   createdAt: string;
   updatedAt: string;
@@ -341,6 +373,7 @@ export interface DatabaseSchema {
   orders: Record<string, Order>;
   genieSessions: Record<string, GenieSession>;
   passwordResets: Record<string, PasswordResetRecord>;
+  paymentMethods?: Record<string, SavedPaymentMethod>;
 }
 
 export interface OfficialIntent {

@@ -10,7 +10,16 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { apiRequest } from '../../services/api';
-import { ALL_CITIES, ALLERGEN_LABELS, AllergenKey, CityName, DietaryPreference } from '../../types';
+import {
+  ALL_CITIES,
+  ALLERGEN_LABELS,
+  AllergenKey,
+  CardBrand,
+  CityName,
+  DietaryPreference,
+  SavedPaymentMethod,
+} from '../../types';
+import { PaymentMethodsPanel } from './PaymentMethodsPanel';
 
 const DIET_OPTIONS: DietaryPreference[] = ['Veg', 'Non-Veg', 'Jain'];
 const ALLERGEN_KEYS = Object.keys(ALLERGEN_LABELS) as AllergenKey[];
@@ -18,9 +27,31 @@ const ALLERGEN_KEYS = Object.keys(ALLERGEN_LABELS) as AllergenKey[];
 interface ProfileViewProps {
   onToast: (type: 'success' | 'error', text: string) => void;
   isFirstRun?: boolean;
+  paymentMethods: SavedPaymentMethod[];
+  onAddPaymentMethod: (payload: {
+    type: 'upi' | 'card' | 'netbanking' | 'wallet';
+    label?: string;
+    upiId?: string;
+    cardBrand?: CardBrand;
+    cardLast4?: string;
+    cardHolder?: string;
+    cardExpiry?: string;
+    bankName?: string;
+    walletProvider?: string;
+    isDefault?: boolean;
+  }) => Promise<void>;
+  onSetDefaultPaymentMethod: (methodId: string) => Promise<void>;
+  onDeletePaymentMethod: (methodId: string) => Promise<void>;
 }
 
-export function ProfileView({ onToast, isFirstRun = false }: ProfileViewProps) {
+export function ProfileView({
+  onToast,
+  isFirstRun = false,
+  paymentMethods,
+  onAddPaymentMethod,
+  onSetDefaultPaymentMethod,
+  onDeletePaymentMethod,
+}: ProfileViewProps) {
   const { user, updateProfile } = useAuth();
   const [fullName, setFullName] = useState(user?.fullName ?? '');
   const [city, setCity] = useState<CityName>(user?.city ?? 'Bengaluru');
@@ -99,7 +130,8 @@ export function ProfileView({ onToast, isFirstRun = false }: ProfileViewProps) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6">
+    <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6">
+      <div className="space-y-6">
       {/* Main M1 Profile Form */}
       <form
         onSubmit={handleSave}
@@ -248,6 +280,15 @@ export function ProfileView({ onToast, isFirstRun = false }: ProfileViewProps) {
           <span>Save Profile &amp; Guardrails</span>
         </button>
       </form>
+
+      <PaymentMethodsPanel
+        methods={paymentMethods}
+        onAddMethod={onAddPaymentMethod}
+        onSetDefault={onSetDefaultPaymentMethod}
+        onDelete={onDeletePaymentMethod}
+        onToast={onToast}
+      />
+      </div>
 
       {/* Side Panel: Per-User MCP Bearer Token */}
       <aside className="rounded-2xl bg-[#161922] border border-white/[0.08] p-5 space-y-4 self-start">

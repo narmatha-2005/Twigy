@@ -6,15 +6,19 @@ import {
   ALL_LANGUAGES,
   AllergenKey,
   CityName,
+  CardBrand,
   DatabaseSchema,
   DietaryPreference,
   GenieSession,
   Order,
   OrderCourier,
+  OrderPaymentInfo,
   OrderPreview,
   OrderStatus,
   PasswordResetRecord,
+  PaymentMethodType,
   PreferredLanguage,
+  SavedPaymentMethod,
   UserCart,
   UserProfile,
 } from './types';
@@ -41,6 +45,7 @@ function emptyDb(): DatabaseSchema {
     orders: {},
     genieSessions: {},
     passwordResets: {},
+    paymentMethods: {},
   };
 }
 
@@ -68,6 +73,7 @@ function loadDb(): DatabaseSchema {
         orders: parsed.orders ?? {},
         genieSessions: parsed.genieSessions ?? {},
         passwordResets: parsed.passwordResets ?? {},
+        paymentMethods: parsed.paymentMethods ?? {},
       };
     }
   } catch {
@@ -277,7 +283,279 @@ export function consumeOrderPreview(previewId: string): void {
   }
 }
 
-export function createOrderFromPreview(preview: OrderPreview): Order {
+const ALLOWED_CARD_BRANDS: CardBrand[] = ['Visa', 'Mastercard', 'RuPay', 'Amex', 'Other'];
+const ALLOWED_BANKS = ['HDFC Bank', 'ICICI Bank', 'SBI', 'Axis Bank', 'Kotak Mahindra', 'Canara Bank'];
+const ALLOWED_WALLETS = ['Twiggy Wallet', 'Paytm Wallet', 'Amazon Pay', 'PhonePe Wallet'];
+
+function isValidUpiId(val: string): boolean {
+  return /^[a-zA-Z0-9._-]{2,48}@[a-zA-Z]{2,24}$/.test(val.trim());
+}
+
+function isValidExpiry(val: string): boolean {
+  const m = val.trim().match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+  return Boolean(m);
+}
+
+export function listPaymentMethodsForUser(userId: string): SavedPaymentMethod[] {
+  const map = db.paymentMethods ?? {};
+  return Object.values(map)
+    .filter((pm) => pm.userId === userId)
+    .sort((a, b) => Number(b.isDefault) - Number(a.isDefault) || b.createdAt.localeCompare(a.createdAt));
+}
+
+export interface AddPaymentMethodInput {
+  type: Exclude<PaymentMethodType, 'cod'>;
+  label?: string;
+  upiId?: string;
+  cardBrand?: string;
+  cardLast4?: string;
+  cardHolder?: string;
+  cardExpiry?: string;
+  bankName?: string;
+  walletProvider?: string;
+  isDefault?: boolean;
+}
+
+export function addPaymentMethodForUser(
+  userId: string,
+  input: AddPaymentMethodInput
+): { ok: true; method: SavedPaymentMethod } | { ok: false; error: string } {
+  if (!db.paymentMethods) db.paymentMethods = {};
+  const existing = listPaymentMethodsForUser(userId);
+  const now = new Date().toISOString();
+  const id = `PM-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+  const makeDefault = input.isDefault === true || existing.length === 0;
+
+  let record: SavedPaymentMethod;
+  if (input.type === 'upi') {
+    const upiId = (input.upiId ?? '').trim().toLowerCase();
+    if (!isValidUpiId(upiId)) {
+      return { ok: false, error: 'Enter a valid UPI ID (for example: name@okaxis).' };
+    }
+    record = {
+      id,
+      userId,
+      type: 'upi',
+      label: (input.label ?? '').trim().slice(0, 32) || 'UPI',
+      upiId,
+      isDefault: makeDefault,
+      createdAt: now,
+    };
+  } else if (input.type === 'card') {
+    const last4 = (input.cardLast4 ?? '').trim();
+    // Strict security check: refuse anything other than exact 4 trailing digits (never store raw PAN)
+    if (!/^\d{4}$/.test(last4)) {
+      return { ok: false, error: 'For safety, only the last 4 card digits are stored.' };
+    }
+    const expiry = (input.cardExpiry ?? '').trim();
+    if (!isValidExpiry(expiry)) {
+      return { ok: false, error: 'Enter card expiry in MM/YY format.' };
+    }
+    const brandRaw = (input.cardBrand ?? 'Visa').trim() as CardBrand;
+    const cardBrand: CardBrand = ALLOWED_CARD_BRANDS.includes(brandRaw) ? brandRaw : 'Other';
+    const cardHolder = (input.cardHolder ?? '').trim().slice(0, 48);
+    record = {
+      id,
+      userId,
+      type: 'card',
+      label: (input.label ?? '').trim().slice(0, 32) || `${cardBrand} •••• ${last4}`,
+      cardBrand,
+      cardLast4: last4,
+      cardHolder: cardHolder || undefined,
+      cardExpiry: expiry,
+      isDefault: makeDefault,
+      createdAt: now,
+    };
+  } else if (input.type === 'netbanking') {
+    const bankRaw = (input.bankName ?? '').trim();
+    const bankName = ALLOWED_BANKS.includes(bankRaw) ? bankRaw : '';
+    if (!bankName) {
+      return { ok: false, error: 'Select a supported bank for Net Banking.' };
+    }
+    record = {
+      id,
+      userId,
+      type: 'netbanking',
+      label: (input.label ?? '').trim().slice(0, 32) || bankName,
+      bankName,
+      isDefault: makeDefault,
+      createdAt: now,
+    };
+  } else if (input.type === 'wallet') {
+    const walletRaw = (input.walletProvider ?? '').trim();
+    const walletProvider = ALLOWED_WALLETS.includes(walletRaw) ? walletRaw : '';
+    if (!walletProvider) {
+      return { ok: false, error: 'Select a supported wallet provider.' };
+    }
+    record = {
+      id,
+      userId,
+      type: 'wallet',
+      label: (input.label ?? '').trim().slice(0, 32) || walletProvider,
+      walletProvider,
+      isDefault: makeDefault,
+      createdAt: now,
+    };
+  } else {
+    return { ok: false, error: 'Unsupported payment method type.' };
+  }
+
+  if (makeDefault) {
+    for (const pm of existing) {
+      db.paymentMethods[pm.id].isDefault = false;
+    }
+  }
+  db.paymentMethods[id] = record;
+  saveDb();
+  return { ok: true, method: record };
+}
+
+export function setDefaultPaymentMethodForUser(userId: string, methodId: string): SavedPaymentMethod | null {
+  const map = db.paymentMethods ?? {};
+  const target = map[methodId];
+  if (!target || target.userId !== userId) return null;
+  for (const pm of Object.values(map)) {
+    if (pm.userId === userId) pm.isDefault = pm.id === methodId;
+  }
+  saveDb();
+  return target;
+}
+
+export function deletePaymentMethodForUser(userId: string, methodId: string): boolean {
+  const map = db.paymentMethods ?? {};
+  const target = map[methodId];
+  if (!target || target.userId !== userId) return false;
+  const wasDefault = target.isDefault;
+  delete map[methodId];
+  if (wasDefault) {
+    const next = listPaymentMethodsForUser(userId)[0];
+    if (next) map[next.id].isDefault = true;
+  }
+  saveDb();
+  return true;
+}
+
+export interface OrderPaymentSelection {
+  methodId?: string;
+  type?: PaymentMethodType;
+  upiId?: string;
+  cardBrand?: CardBrand;
+  cardLast4?: string;
+  bankName?: string;
+  walletProvider?: string;
+}
+
+export function resolveOrderPaymentInfo(
+  userId: string,
+  selection?: OrderPaymentSelection
+): OrderPaymentInfo {
+  const now = new Date().toISOString();
+  const txRef = `TXN-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+
+  if (selection?.methodId) {
+    const saved = (db.paymentMethods ?? {})[selection.methodId];
+    if (saved && saved.userId === userId) {
+      const maskedDetail =
+        saved.type === 'upi'
+          ? saved.upiId || 'UPI'
+          : saved.type === 'card'
+          ? `${saved.cardBrand || 'Card'} •••• ${saved.cardLast4 || '0000'}`
+          : saved.type === 'netbanking'
+          ? saved.bankName || 'Net Banking'
+          : saved.walletProvider || 'Wallet';
+      return {
+        methodId: saved.id,
+        type: saved.type,
+        label: saved.label,
+        maskedDetail,
+        status: 'paid',
+        simulated: true,
+        transactionRef: txRef,
+        paidAt: now,
+      };
+    }
+  }
+
+  const reqType = selection?.type;
+  if (reqType === 'upi') {
+    const upi = selection?.upiId && isValidUpiId(selection.upiId) ? selection.upiId.trim().toLowerCase() : 'demo@upi';
+    return {
+      type: 'upi',
+      label: 'UPI Instant Pay',
+      maskedDetail: upi,
+      status: 'paid',
+      simulated: true,
+      transactionRef: txRef,
+      paidAt: now,
+    };
+  }
+  if (reqType === 'card') {
+    const last4 = selection?.cardLast4 && /^\d{4}$/.test(selection.cardLast4) ? selection.cardLast4 : '4242';
+    const brand = selection?.cardBrand && ALLOWED_CARD_BRANDS.includes(selection.cardBrand) ? selection.cardBrand : 'Card';
+    return {
+      type: 'card',
+      label: 'Credit / Debit Card',
+      maskedDetail: `${brand} •••• ${last4}`,
+      status: 'paid',
+      simulated: true,
+      transactionRef: txRef,
+      paidAt: now,
+    };
+  }
+  if (reqType === 'netbanking') {
+    const bank = selection?.bankName && ALLOWED_BANKS.includes(selection.bankName) ? selection.bankName : 'HDFC Bank';
+    return {
+      type: 'netbanking',
+      label: 'Net Banking',
+      maskedDetail: bank,
+      status: 'paid',
+      simulated: true,
+      transactionRef: txRef,
+      paidAt: now,
+    };
+  }
+  if (reqType === 'wallet') {
+    const wallet = selection?.walletProvider && ALLOWED_WALLETS.includes(selection.walletProvider) ? selection.walletProvider : 'Twiggy Wallet';
+    return {
+      type: 'wallet',
+      label: wallet,
+      maskedDetail: `${wallet} (Simulated)`,
+      status: 'paid',
+      simulated: true,
+      transactionRef: txRef,
+      paidAt: now,
+    };
+  }
+  if (reqType === 'cod') {
+    return {
+      type: 'cod',
+      label: 'Cash on Delivery',
+      maskedDetail: 'Pay cash or UPI on arrival',
+      status: 'pending_cod',
+      simulated: true,
+      transactionRef: txRef,
+    };
+  }
+
+  // Default fallback: user's saved default method if available, otherwise Cash on Delivery
+  const userDefault = listPaymentMethodsForUser(userId)[0];
+  if (userDefault) {
+    return resolveOrderPaymentInfo(userId, { methodId: userDefault.id });
+  }
+  return {
+    type: 'cod',
+    label: 'Cash on Delivery',
+    maskedDetail: 'Pay cash or UPI on arrival',
+    status: 'pending_cod',
+    simulated: true,
+    transactionRef: txRef,
+  };
+}
+
+export function createOrderFromPreview(
+  preview: OrderPreview,
+  paymentSelection?: OrderPaymentSelection
+): Order {
   const orderId = `TWG-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
   const now = new Date().toISOString();
   const courier = COURIERS[Math.floor(Math.random() * COURIERS.length)];
@@ -285,6 +563,7 @@ export function createOrderFromPreview(preview: OrderPreview): Order {
   const primaryRest = primaryRestId ? getRestaurantById(primaryRestId) : undefined;
   const city = preview.city || primaryRest?.city || 'Bengaluru';
   const cityCenter = getCityCenter(city);
+  const payment = resolveOrderPaymentInfo(preview.userId, paymentSelection);
 
   const order: Order = {
     orderId,
@@ -308,6 +587,7 @@ export function createOrderFromPreview(preview: OrderPreview): Order {
     stageStep: 0,
     statusHistory: [{ status: 'placed', timestamp: now }],
     simulated: true,
+    payment,
     courier,
     createdAt: now,
     updatedAt: now,
@@ -380,6 +660,10 @@ export function computeLiveOrderState(order: Order): Order {
     order.status = nextStatus;
     order.stageStep = targetStep;
     order.updatedAt = now;
+    if (nextStatus === 'delivered' && order.payment && order.payment.status === 'pending_cod') {
+      order.payment.status = 'paid';
+      order.payment.paidAt = now;
+    }
     saveDb();
     emitOrderUpdate({ userId: order.userId, order, reason: 'stage_changed' });
   }
@@ -432,7 +716,33 @@ export function advanceOrderStageForUser(orderId: string, userId: string): Order
   order.stageStep = nextStep;
   order.status = nextStatus;
   order.updatedAt = now;
+  if (nextStatus === 'delivered' && order.payment && order.payment.status === 'pending_cod') {
+    order.payment.status = 'paid';
+    order.payment.paidAt = now;
+  }
   appendStatusHistory(order, nextStatus, now);
+  saveDb();
+  emitOrderUpdate({ userId: order.userId, order, reason: 'stage_changed' });
+  return order;
+}
+
+export function confirmOrderDeliveryForUser(orderId: string, userId: string): Order | null {
+  const order = db.orders[orderId];
+  if (!order || order.userId !== userId || order.status === 'cancelled') {
+    return null;
+  }
+  if (order.status === 'delivered') return order;
+  const now = new Date().toISOString();
+  for (let s = order.stageStep + 1; s <= 4; s += 1) {
+    appendStatusHistory(order, ORDER_STAGES[s], now);
+  }
+  order.stageStep = 4;
+  order.status = 'delivered';
+  order.updatedAt = now;
+  if (order.payment && order.payment.status === 'pending_cod') {
+    order.payment.status = 'paid';
+    order.payment.paidAt = now;
+  }
   saveDb();
   emitOrderUpdate({ userId: order.userId, order, reason: 'stage_changed' });
   return order;
